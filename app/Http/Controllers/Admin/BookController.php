@@ -33,7 +33,7 @@ class BookController extends Controller
         $data['sort_order'] = $data['sort_order'] ?? 0;
 
         if ($request->hasFile('cover_image')) {
-            $data['cover_image'] = ImageUpload::store($request->file('cover_image'), 'books');
+            $data['cover_image'] = ImageUpload::store($request->file('cover_image'), 'books', 'cover_image');
         }
 
         Book::create($data);
@@ -52,7 +52,13 @@ class BookController extends Controller
         $data['slug'] = $data['slug'] ?? Str::slug($data['title']);
         $data['is_active'] = $request->boolean('is_active');
         $data['sort_order'] = $data['sort_order'] ?? 0;
-        $data['cover_image'] = ImageUpload::replace($book->cover_image, $request->file('cover_image'), 'books');
+        $data['cover_image'] = ImageUpload::sync(
+            $book->cover_image,
+            $request->file('cover_image'),
+            'books',
+            $request->boolean('remove_image'),
+            'cover_image'
+        );
 
         $book->update($data);
 

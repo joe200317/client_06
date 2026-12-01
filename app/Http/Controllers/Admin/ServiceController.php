@@ -52,7 +52,12 @@ class ServiceController extends Controller
         $data['slug'] = $data['slug'] ?? Str::slug($data['title']);
         $data['is_active'] = $request->boolean('is_active');
         $data['sort_order'] = $data['sort_order'] ?? 0;
-        $data['image'] = ImageUpload::replace($service->image, $request->file('image'), 'services');
+        $data['image'] = ImageUpload::sync(
+            $service->image,
+            $request->file('image'),
+            'services',
+            $request->boolean('remove_image')
+        );
 
         $service->update($data);
 

@@ -54,7 +54,12 @@ class BlogController extends Controller
         $data['is_published'] = $request->boolean('is_published');
         $data['published_at'] = $data['published_at'] ?? $blog->published_at;
         $data['author'] = $data['author'] ?? 'Mind Training';
-        $data['image'] = ImageUpload::replace($blog->image, $request->file('image'), 'blogs');
+        $data['image'] = ImageUpload::sync(
+            $blog->image,
+            $request->file('image'),
+            'blogs',
+            $request->boolean('remove_image')
+        );
 
         $blog->update($data);
 

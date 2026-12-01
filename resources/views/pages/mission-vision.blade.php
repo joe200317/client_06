@@ -5,8 +5,12 @@
 
 @section('content')
 @include('partials.page-hero', [
+    'eyebrow' => 'Purpose',
     'title' => 'Mission & Vision',
     'subtitle' => 'A trained mind is the foundation of exceptional leadership and meaningful living.',
+    'image' => asset('images/static/mission-vision-banner.jpg'),
+    'imageAlt' => 'Golden compass and mountain path representing mission and vision',
+    'objectPosition' => 'object-[72%_center]',
 ])
 
 <section class="section-pad bg-white">
@@ -65,7 +69,7 @@
             <h2 class="font-display text-3xl text-white">Ready to train your mind?</h2>
             <p class="mt-2 text-stone-400">Book a discovery session and explore which program fits your goals.</p>
         </div>
-        <a href="{{ route('contact') }}" class="btn-gold shrink-0">Book a Session</a>
+        <button type="button" class="js-open-booking-modal btn-gold shrink-0">Book a Session</button>
     </div>
 </section>
 @endsection

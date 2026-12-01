@@ -3,7 +3,7 @@
     $method = $method ?? 'POST';
 @endphp
 
-<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="admin-card max-w-3xl space-y-5">
+<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="admin-card max-w-3xl space-y-5" data-loading-text="Saving service…">
     @csrf
     @if ($method !== 'POST')
         @method($method)
@@ -31,11 +31,12 @@
             <input type="number" name="sort_order" value="{{ old('sort_order', $service?->sort_order ?? 0) }}" class="admin-input" min="0">
         </div>
         <div>
-            <label class="mb-1 block text-sm font-medium">Image</label>
-            <input type="file" name="image" accept="image/*" class="admin-input">
-            @if ($service?->image_url)
-                <img src="{{ $service->image_url }}" alt="" class="mt-3 h-24 rounded-lg object-cover">
-            @endif
+            @include('admin.partials.image-field', [
+                'name' => 'image',
+                'label' => 'Image',
+                'currentUrl' => $service?->image_url,
+                'maxKb' => 4096,
+            ])
         </div>
     </div>
     <label class="flex items-center gap-2 text-sm">

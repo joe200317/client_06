@@ -46,7 +46,18 @@ class GalleryItemController extends Controller
         $data = $request->validated();
         $data['is_active'] = $request->boolean('is_active');
         $data['sort_order'] = $data['sort_order'] ?? 0;
-        $data['image'] = ImageUpload::replace($gallery->image, $request->file('image'), 'gallery');
+        $data['image'] = ImageUpload::sync(
+            $gallery->image,
+            $request->file('image'),
+            'gallery',
+            $request->boolean('remove_image')
+        );
+
+        if (! $data['image']) {
+            return back()
+                ->withInput()
+                ->withErrors(['image' => 'Gallery items need an image. Upload a new one to replace the previous image.']);
+        }
 
         $gallery->update($data);
 

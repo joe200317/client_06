@@ -51,7 +51,12 @@ class TestimonialController extends Controller
         $data['is_active'] = $request->boolean('is_active');
         $data['rating'] = $data['rating'] ?? 5;
         $data['sort_order'] = $data['sort_order'] ?? 0;
-        $data['image'] = ImageUpload::replace($testimonial->image, $request->file('image'), 'testimonials');
+        $data['image'] = ImageUpload::sync(
+            $testimonial->image,
+            $request->file('image'),
+            'testimonials',
+            $request->boolean('remove_image')
+        );
 
         $testimonial->update($data);
 

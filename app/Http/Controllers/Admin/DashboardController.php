@@ -8,6 +8,7 @@ use App\Models\Book;
 use App\Models\ContactSubmission;
 use App\Models\GalleryItem;
 use App\Models\Service;
+use App\Models\SessionBooking;
 use App\Models\Testimonial;
 use Illuminate\View\View;
 
@@ -24,8 +25,11 @@ class DashboardController extends Controller
                 'books' => Book::count(),
                 'contacts' => ContactSubmission::count(),
                 'unread_contacts' => ContactSubmission::where('is_read', false)->count(),
+                'bookings' => SessionBooking::count(),
+                'unread_bookings' => SessionBooking::where('is_read', false)->count(),
             ],
             'recentContacts' => ContactSubmission::latest()->take(5)->get(),
+            'recentBookings' => SessionBooking::latest()->take(5)->get(),
         ]);
     }
 }

@@ -28,10 +28,22 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        overflow-x: clip;
     }
 
     body {
-        @apply bg-canvas font-sans text-ink-soft antialiased;
+        @apply relative bg-canvas font-sans text-ink-soft antialiased;
+        overflow-x: clip;
+        background-image:
+            radial-gradient(ellipse at top, rgba(243, 234, 211, 0.55), transparent 42%),
+            radial-gradient(ellipse at bottom right, rgba(230, 212, 168, 0.28), transparent 36%),
+            linear-gradient(180deg, #fbf8f1 0%, #fafaf9 38%, #f7f4ec 100%);
+    }
+
+    @media (min-width: 1024px) {
+        body {
+            background-attachment: fixed;
+        }
     }
 
     h1,
@@ -40,39 +52,83 @@
     h4 {
         @apply font-display text-ink tracking-tight;
     }
+
+    button,
+    [type='button'],
+    [type='submit'],
+    [role='button'] {
+        @apply cursor-pointer;
+    }
 }
 
 @layer components {
     .container-site {
-        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+        @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
     }
 
     .btn-gold {
-        @apply inline-flex items-center justify-center rounded-md bg-gold-600 px-6 py-3 text-sm font-semibold tracking-wide text-white transition hover:bg-gold-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2;
+        @apply inline-flex cursor-pointer items-center justify-center rounded-md bg-gold-600 px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-sm shadow-gold-600/20 transition duration-200 hover:-translate-y-0.5 hover:bg-gold-700 hover:shadow-md hover:shadow-gold-600/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2;
     }
 
     .btn-outline {
-        @apply inline-flex items-center justify-center rounded-md border border-gold-600 bg-transparent px-6 py-3 text-sm font-semibold tracking-wide text-gold-700 transition hover:bg-gold-600 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2;
+        @apply inline-flex cursor-pointer items-center justify-center rounded-md border border-gold-600 bg-transparent px-6 py-3 text-sm font-semibold tracking-wide text-gold-700 transition duration-200 hover:-translate-y-0.5 hover:bg-gold-600 hover:text-white hover:shadow-md hover:shadow-gold-600/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2;
     }
 
     .btn-dark {
-        @apply inline-flex items-center justify-center rounded-md bg-ink px-6 py-3 text-sm font-semibold tracking-wide text-white transition hover:bg-stone-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2;
+        @apply inline-flex cursor-pointer items-center justify-center rounded-md bg-ink px-6 py-3 text-sm font-semibold tracking-wide text-white transition duration-200 hover:-translate-y-0.5 hover:bg-stone-800 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2;
     }
 
     .section-pad {
-        @apply py-16 sm:py-20 lg:py-24;
+        @apply py-10 sm:py-12 lg:py-14;
     }
 
     .section-title {
-        @apply font-display text-3xl leading-snug text-ink sm:text-4xl;
+        @apply font-display text-2xl leading-snug text-balance text-ink sm:text-3xl lg:text-[2rem];
     }
 
     .section-subtitle {
-        @apply mt-4 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg;
+        @apply mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base;
+    }
+
+    .book-card {
+        @apply relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold-100 bg-gradient-to-b from-white to-gold-50/50 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-lg hover:shadow-gold-200/40;
+    }
+
+    .page-hero-banner {
+        @apply relative;
+    }
+
+    .hero-orb {
+        @apply absolute rounded-full bg-gradient-to-br from-gold-300 to-gold-500 opacity-70 shadow-[0_0_18px_rgba(196,160,53,0.45)];
+    }
+
+    @keyframes heroFloat {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .text-gradient-gold {
+        background-image: linear-gradient(120deg, #947518 0%, #c4a035 42%, #735c16 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .blog-card {
+        @apply relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold-100 bg-gradient-to-b from-white to-gold-50/40 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-lg hover:shadow-gold-200/40;
+    }
+
+    .gallery-card {
+        @apply relative overflow-hidden rounded-[1.25rem] border border-gold-200/80 bg-gold-50 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold-400 hover:shadow-xl hover:shadow-gold-200/50;
     }
 
     .eyebrow {
-        @apply mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600;
+        @apply mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600;
     }
 
     .card-soft {
@@ -80,39 +136,191 @@
     }
 
     .input-field {
-        @apply w-full rounded-md border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-stone-400 focus:border-gold-500 focus:ring-2 focus:ring-gold-100;
+        @apply w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-stone-400 focus:border-gold-500 focus:ring-2 focus:ring-gold-100;
+    }
+
+    select.input-field,
+    select.admin-input,
+    .select-field {
+        @apply cursor-pointer appearance-none border-gold-200 bg-gradient-to-b from-white to-gold-50/80 pr-10 text-ink shadow-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-100;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23947518'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1rem;
+    }
+
+    select.input-field:hover,
+    select.admin-input:hover,
+    .select-field:hover {
+        @apply border-gold-400;
+    }
+
+    select.input-field option,
+    select.admin-input option,
+    .select-field option {
+        background-color: #fbf8f1;
+        color: #1c1917;
+        padding: 0.5rem;
     }
 
     .label-field {
-        @apply mb-1.5 block text-sm font-medium text-ink;
+        @apply mb-1 block text-sm font-medium text-ink;
+    }
+
+    .back-link {
+        @apply inline-flex items-center gap-2 rounded-full border border-gold-200 bg-white/90 px-3.5 py-1.5 text-sm font-medium text-gold-800 shadow-sm transition hover:border-gold-400 hover:bg-gold-50;
+    }
+
+    .detail-image {
+        @apply relative mx-auto overflow-hidden rounded-[1.5rem] border border-gold-200 bg-gold-50 shadow-md shadow-gold-200/40;
     }
 
     .hero-panel {
         background:
-            linear-gradient(135deg, #1c1917 0%, #292524 55%, #3d3212 100%);
+            linear-gradient(135deg, #1c1917 0%, #292524 45%, #3d3212 100%);
+    }
+
+    .page-shell {
+        @apply relative;
     }
 
     .stat-strip {
-        @apply border-y border-line bg-white;
+        @apply border-y border-gold-100 bg-white/90 backdrop-blur-sm;
     }
 
     .path-card {
-        @apply flex flex-col items-center rounded-xl border border-line bg-white p-6 text-center transition hover:border-gold-300 hover:shadow-md;
+        @apply relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold-100 bg-white text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold-400 hover:shadow-xl hover:shadow-gold-200/50;
+    }
+
+    .path-card::before {
+        content: '';
+        @apply absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 opacity-0 transition duration-300;
+    }
+
+    .path-card:hover::before {
+        @apply opacity-100;
+    }
+
+    .mobile-menu {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.35s ease;
+    }
+
+    .mobile-menu.is-open {
+        grid-template-rows: 1fr;
+    }
+
+    .mobile-menu-panel {
+        overflow: hidden;
+        min-height: 0;
+    }
+
+    .nav-desktop {
+        @apply relative hidden items-center gap-0.5 lg:flex;
+    }
+
+    .nav-bubble {
+        @apply pointer-events-none absolute top-0 left-0 z-0 rounded-full bg-gradient-to-r from-gold-100 via-gold-200 to-gold-100 shadow-sm shadow-gold-200/40 transition-[top,left,width,height] duration-300 ease-out;
+    }
+
+    .nav-link {
+        @apply relative z-10 rounded-full px-3 py-2 text-[13px] font-medium leading-none text-ink-soft transition-colors duration-200 hover:text-ink;
+    }
+
+    .nav-link.is-active {
+        @apply font-semibold text-gold-800;
+    }
+
+    .booking-panel {
+        @apply flex w-full flex-col overflow-hidden rounded-t-2xl border border-gold-200 bg-gradient-to-b from-gold-50 to-white shadow-2xl sm:max-w-xl sm:rounded-2xl;
+        max-height: min(100dvh, 100%);
+    }
+
+    .booking-form-compact {
+        @apply grid gap-x-3 gap-y-2.5 px-4 py-3 sm:grid-cols-2 sm:px-5 sm:py-4;
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     .admin-card {
-        @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm;
+        @apply rounded-2xl border border-gold-100 bg-white p-5 shadow-sm;
+    }
+
+    .admin-stat-card {
+        @apply relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold-200 bg-gradient-to-br from-white via-gold-50 to-gold-100/80 p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-gold-400 hover:shadow-md;
+    }
+
+    .admin-stat-card::before {
+        content: '';
+        @apply absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600;
     }
 
     .admin-btn {
-        @apply inline-flex items-center justify-center rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gold-700;
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gold-700 disabled:cursor-not-allowed disabled:opacity-70;
     }
 
     .admin-btn-outline {
-        @apply inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50;
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70;
     }
 
     .admin-input {
-        @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-100;
+        @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-100;
+    }
+
+    .admin-spinner {
+        @apply inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent;
+    }
+
+    .admin-empty {
+        @apply rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center;
+    }
+
+    .testimonial-marquee {
+        @apply relative w-full overflow-hidden py-2;
+        mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    }
+
+    .testimonial-marquee-track {
+        @apply flex w-max gap-5 will-change-transform;
+        animation: testimonialScroll 40s linear infinite;
+    }
+
+    .testimonial-marquee.is-paused .testimonial-marquee-track,
+    .testimonial-marquee:hover .testimonial-marquee-track,
+    .testimonial-marquee:focus-within .testimonial-marquee-track {
+        animation-play-state: paused;
+    }
+
+    .testimonial-slide {
+        @apply flex h-[300px] w-[280px] shrink-0 flex-col sm:h-[320px] sm:w-[320px];
+    }
+
+    @keyframes testimonialScroll {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .testimonial-marquee-track {
+            animation: none;
+        }
+
+        .hero-orb {
+            animation: none;
+        }
     }
 }

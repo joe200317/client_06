@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Service;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -21,5 +23,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useTailwind();
+
+        View::composer('layouts.app', function ($view): void {
+            $view->with(
+                'bookingPrograms',
+                Service::query()->active()->get(['id', 'title'])
+            );
+        });
     }
 }

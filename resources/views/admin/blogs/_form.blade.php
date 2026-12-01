@@ -3,7 +3,7 @@
     $method = $method ?? 'POST';
 @endphp
 
-<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="admin-card max-w-3xl space-y-5">
+<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="admin-card max-w-3xl space-y-5" data-loading-text="Saving blog post…">
     @csrf
     @if ($method !== 'POST')
         @method($method)
@@ -41,11 +41,12 @@
             <input type="datetime-local" name="published_at" value="{{ old('published_at', optional($blog?->published_at)->format('Y-m-d\TH:i')) }}" class="admin-input">
         </div>
         <div>
-            <label class="mb-1 block text-sm font-medium">Image</label>
-            <input type="file" name="image" accept="image/*" class="admin-input">
-            @if ($blog?->image_url)
-                <img src="{{ $blog->image_url }}" alt="" class="mt-3 h-24 rounded-lg object-cover">
-            @endif
+            @include('admin.partials.image-field', [
+                'name' => 'image',
+                'label' => 'Image',
+                'currentUrl' => $blog?->image_url,
+                'maxKb' => 4096,
+            ])
         </div>
     </div>
     <label class="flex items-center gap-2 text-sm">

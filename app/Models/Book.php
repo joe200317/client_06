@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
+use App\Support\MediaUrl;
 use Database\Factories\BookFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'title',
@@ -42,15 +42,7 @@ class Book extends Model
 
     public function getCoverImageUrlAttribute(): ?string
     {
-        if (! $this->cover_image) {
-            return null;
-        }
-
-        if (str_starts_with($this->cover_image, 'http://') || str_starts_with($this->cover_image, 'https://')) {
-            return $this->cover_image;
-        }
-
-        return Storage::disk('public')->url($this->cover_image);
+        return MediaUrl::resolve($this->cover_image);
     }
 
     #[Scope]

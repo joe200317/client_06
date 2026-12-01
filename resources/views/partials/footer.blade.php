@@ -44,7 +44,7 @@
                 <li><a href="tel:+919876543210" class="hover:text-gold-300">+91 98765 43210</a></li>
                 <li><a href="mailto:hello@mindtraining.in" class="hover:text-gold-300">hello@mindtraining.in</a></li>
             </ul>
-            <a href="{{ route('contact') }}" class="btn-gold mt-5 py-2.5">Book a Session</a>
+            <button type="button" class="js-open-booking-modal btn-gold mt-5 py-2.5">Book a Session</button>
         </div>
     </div>
 

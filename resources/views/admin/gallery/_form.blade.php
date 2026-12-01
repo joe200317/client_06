@@ -3,7 +3,7 @@
     $method = $method ?? 'POST';
 @endphp
 
-<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="admin-card max-w-3xl space-y-5">
+<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="admin-card max-w-3xl space-y-5" data-loading-text="Saving image…">
     @csrf
     @if ($method !== 'POST')
         @method($method)
@@ -28,11 +28,14 @@
         </div>
     </div>
     <div>
-        <label class="mb-1 block text-sm font-medium">Image {{ $item ? '(leave empty to keep current)' : '' }}</label>
-        <input type="file" name="image" accept="image/*" class="admin-input" @required(! $item)>
-        @if ($item?->image_url)
-            <img src="{{ $item->image_url }}" alt="" class="mt-3 h-32 rounded-lg object-cover">
-        @endif
+        @include('admin.partials.image-field', [
+            'name' => 'image',
+            'label' => 'Image',
+            'currentUrl' => $item?->image_url,
+            'required' => ! $item,
+            'maxKb' => 5120,
+            'previewClass' => 'h-48 w-full object-cover',
+        ])
     </div>
     <label class="flex items-center gap-2 text-sm">
         <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $item?->is_active ?? true))>

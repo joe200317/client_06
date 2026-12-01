@@ -30,9 +30,9 @@
     </div>
     <div class="flex gap-3">
         <a href="{{ route('admin.contacts.index') }}" class="admin-btn-outline">Back</a>
-        <form method="POST" action="{{ route('admin.contacts.destroy', $contact) }}" onsubmit="return confirm('Delete this message?')">
+        <form method="POST" action="{{ route('admin.contacts.destroy', $contact) }}" data-confirm="Delete this message?" data-loading-text="Deleting message…">
             @csrf @method('DELETE')
-            <button class="admin-btn-outline text-red-600">Delete</button>
+            <button type="submit" class="admin-btn-outline text-red-600">Delete</button>
         </form>
     </div>
 </div>

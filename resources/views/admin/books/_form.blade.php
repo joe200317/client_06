@@ -3,7 +3,7 @@
     $method = $method ?? 'POST';
 @endphp
 
-<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="admin-card max-w-3xl space-y-5">
+<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="admin-card max-w-3xl space-y-5" data-loading-text="Saving book…">
     @csrf
     @if ($method !== 'POST')
         @method($method)
@@ -43,11 +43,13 @@
             <input type="number" name="sort_order" value="{{ old('sort_order', $book?->sort_order ?? 0) }}" class="admin-input" min="0">
         </div>
         <div>
-            <label class="mb-1 block text-sm font-medium">Cover Image</label>
-            <input type="file" name="cover_image" accept="image/*" class="admin-input">
-            @if ($book?->cover_image_url)
-                <img src="{{ $book->cover_image_url }}" alt="" class="mt-3 h-28 rounded-lg object-cover">
-            @endif
+            @include('admin.partials.image-field', [
+                'name' => 'cover_image',
+                'label' => 'Cover Image',
+                'currentUrl' => $book?->cover_image_url,
+                'maxKb' => 4096,
+                'previewClass' => 'h-44 w-full object-cover',
+            ])
         </div>
     </div>
     <label class="flex items-center gap-2 text-sm">
