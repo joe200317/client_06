@@ -7,7 +7,7 @@
 @include('partials.page-hero', [
     'eyebrow' => 'Moments',
     'title' => 'Learning in Action',
-    'subtitle' => 'Explore moments from training programmes, community activities, and Anand’s professional journey.',
+    'subtitle' => 'Explore moments with training programmes, community activities and Mr. Anand Dhumal’s professional journey.',
     'image' => asset('images/static/gallery-banner.jpg'),
     'imageAlt' => 'Gallery of learning moments',
     'objectPosition' => 'object-[68%_center]',

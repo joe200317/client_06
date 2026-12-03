@@ -32,7 +32,7 @@
             </span>
             <span class="min-w-0">
                 <span class="block truncate text-sm font-semibold leading-none text-ink sm:text-base">Anand Vinod Dhumal</span>
-                <span class="mt-1 block truncate text-[9px] font-medium uppercase tracking-[0.14em] text-gold-600 sm:text-[10px] sm:tracking-[0.16em]">Mind Trainer · Mentor · Author</span>
+                <span class="mt-1 block truncate text-[9px] font-medium uppercase tracking-[0.14em] text-gold-600 sm:text-[10px] sm:tracking-[0.16em]">Mind Trainer · Mentor · Author · Coach</span>
             </span>
         </a>
 

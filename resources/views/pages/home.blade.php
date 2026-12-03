@@ -27,14 +27,14 @@
         <div class="relative z-10 w-full max-w-xl animate-[fadeUp_0.8s_ease-out_both] sm:hidden">
             <p class="mb-2.5 inline-flex max-w-[calc(100%-0.5rem)] items-center gap-2 rounded-full border border-gold-300/40 bg-black/35 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-gold-100 backdrop-blur-sm">
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-300" aria-hidden="true"></span>
-                <span class="truncate">Mind Trainer · Mentor · Author</span>
+                <span class="truncate">Mind Trainer · Mentor · Author · Coach</span>
             </p>
             <h1 class="font-display text-[1.5rem] leading-[1.15] text-balance text-white">
                 Build a Stronger Mindset.
                 <span class="mt-0.5 block bg-gradient-to-r from-gold-200 via-gold-300 to-gold-100 bg-clip-text text-transparent">Create a Better Future.</span>
             </h1>
             <p class="mt-2.5 max-w-sm text-[13px] leading-relaxed text-stone-100">
-                Practical guidance to build confidence, improve communication, and grow with clarity.
+                Practical guidance to help you build confidence, improve communication and grow with clarity.
             </p>
         </div>
 
@@ -55,7 +55,7 @@
         <div class="hidden w-full max-w-xl animate-[fadeUp_0.8s_ease-out_both] sm:block sm:max-w-2xl lg:max-w-3xl">
             <p class="mb-3 inline-flex max-w-full items-center gap-2 rounded-full border border-gold-300/40 bg-gold-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-gold-100 backdrop-blur-sm">
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-300" aria-hidden="true"></span>
-                <span class="truncate">Anand Vinod Dhumal · Mind Trainer | Mentor | Author</span>
+                <span class="truncate">Mr. Anand Vinod Dhumal · Mind Trainer | Mentor | Author | Coach</span>
             </p>
 
             <h1 class="font-display text-4xl leading-[1.18] text-balance text-white lg:text-5xl">
@@ -64,7 +64,7 @@
             </h1>
 
             <p class="mt-5 max-w-xl text-base leading-relaxed text-stone-100 lg:text-lg">
-                Practical guidance to help you build confidence, improve communication, and grow personally and professionally — while keeping health, family, and values in their rightful place.
+                Practical guidance to help you build confidence, improve communication and develop the skills you need for personal and professional growth. Mr. Anand Vinod Dhumal helps students, professionals and business owners connect their goals with clear actions — while giving health, family and personal values their rightful place.
             </p>
 
             <div class="mt-8 flex flex-row flex-wrap items-center gap-3">
@@ -111,9 +111,9 @@
     </div>
     <div class="container-site relative text-center">
         <p class="font-display text-2xl leading-snug text-gold-50 sm:text-3xl">
-            “Make progress with purpose — growth begins when you understand where you are and where you want to go.”
+            “Make progress with purpose — growth begins with understanding your present situation and knowing what you want to improve.”
         </p>
-        <p class="mt-2 text-sm uppercase tracking-[0.22em] text-gold-200">Anand Vinod Dhumal</p>
+        <p class="mt-2 text-sm uppercase tracking-[0.22em] text-gold-200">Mr. Anand Vinod Dhumal</p>
     </div>
 </section>
 
@@ -121,15 +121,15 @@
 <section class="section-pad relative overflow-hidden" aria-labelledby="audience-heading">
     <div class="container-site relative">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="eyebrow">Who can benefit</p>
+            <p class="eyebrow">Who can benefit?</p>
             <h2 id="audience-heading" class="section-title">Learning that fits <span class="text-gradient-gold">real life</span></h2>
-            <p class="section-subtitle mx-auto">Whether you are studying, working, or building a business — Anand helps you connect goals with clear next steps.</p>
+            <p class="section-subtitle mx-auto">Whether you are studying, working or building a business — Mr. Anand helps you connect goals with clear next steps.</p>
         </div>
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ([
-                ['Students and Young People', 'Build self-belief, better learning habits, and communication skills for education and future work.', asset('images/static/writing.jpg')],
-                ['Working Professionals', 'Present ideas clearly, strengthen skills, and prepare for greater responsibility.', asset('images/static/collaboration.jpg')],
-                ['Business Owners and Teams', 'Understand customers, improve teamwork, and create clear processes that support growth.', asset('images/static/meeting.jpg')],
+                ['Students and Young People', 'Develop self-belief, improve learning habits and build communication skills for education and future work.', asset('images/static/writing.jpg')],
+                ['Working Professionals', 'Present ideas clearly, strengthen professional skills and prepare to handle new responsibilities.', asset('images/static/collaboration.jpg')],
+                ['Business Owners and Teams', 'Understand customers, improve teamwork and create clear processes that support business growth.', asset('images/static/meeting.jpg')],
             ] as [$title, $text, $img])
                 <article class="group overflow-hidden rounded-2xl border border-gold-100 bg-white shadow-sm transition hover:-translate-y-1 hover:border-gold-300 hover:shadow-lg hover:shadow-gold-200/40">
                     <div class="aspect-[5/3] overflow-hidden">
@@ -177,9 +177,9 @@
     <div class="container-site relative">
         <div class="mx-auto max-w-2xl text-center">
             <p class="eyebrow">Programs</p>
-            <h2 id="programs-heading" class="section-title">Practical skills for <span class="text-gradient-gold">personal &amp; professional</span> growth</h2>
+            <h2 id="programs-heading" class="section-title">Practical skills for <span class="text-gradient-gold">personal and professional</span> growth</h2>
             <p class="section-subtitle mx-auto">
-                Guided learning and practical exercises to help you find your next step — and move towards it with clarity.
+                Guided learning and practical exercises to help you find your next step — and move towards it with greater clarity.
             </p>
         </div>
 
@@ -243,7 +243,7 @@
             <p class="eyebrow">About Anand</p>
             <h2 id="about-heading" class="section-title">Experience that connects <span class="text-gradient-gold">learning with everyday life</span></h2>
             <p class="mt-4 leading-relaxed text-ink-soft">
-                Anand Vinod Dhumal is a certified mentor, mind trainer, author, and life, health and wellness coach. His approach draws on hospital administration, sales, marketing, and community learning — always with a warm, practical focus on what people can use in daily life.
+                Mr. Anand Vinod Dhumal is a certified mentor, professional mind trainer, author and life, health and wellness coach. His approach draws on experience in hospital administration, sales, marketing and community learning — with a warm focus on what people can use in daily life.
             </p>
             <div class="mt-6 grid gap-3 sm:grid-cols-3">
                 @foreach ([
@@ -288,12 +288,12 @@
     <div class="container-site relative grid gap-8 lg:grid-cols-2 lg:gap-12">
         <div>
             <p class="eyebrow">Make progress with purpose</p>
-            <h2 id="why-heading" class="section-title">Growth that feels <span class="text-gradient-gold">personal &amp; practical</span></h2>
+            <h2 id="why-heading" class="section-title">Growth that feels <span class="text-gradient-gold">personal and practical</span></h2>
             <p class="mt-4 leading-relaxed text-ink-soft">
-                You may want to express ideas confidently, prepare for greater responsibility, or build a more capable team. Through guided learning and practical exercises, Anand helps you identify your next step and move towards it with clarity.
+                You may want to express your ideas confidently, prepare for greater responsibility or build a more capable team. Through guided learning and practical exercises, Mr. Anand helps you identify your next step and work towards it with greater clarity.
             </p>
             <div class="mt-5 rounded-2xl border border-gold-200 bg-white/90 p-4 shadow-sm">
-                <p class="text-sm leading-relaxed text-ink-soft">Warm, skill-based learning for students, professionals, and business owners — rooted in real life experience from Pune and beyond.</p>
+                <p class="text-sm leading-relaxed text-ink-soft">Warm, skill-based learning for students, professionals and business owners — rooted in real life experience from Wafgaon, Peth and beyond.</p>
             </div>
             <a href="{{ route('contact') }}" class="btn-dark mt-6 w-full sm:w-auto">Enquire About a Program</a>
         </div>
@@ -323,8 +323,8 @@
     <div class="container-site relative">
         <div class="mx-auto max-w-2xl text-center">
             <p class="eyebrow">Participant experiences</p>
-            <h2 id="testimonials-heading" class="section-title">What professionals <span class="text-gradient-gold">say</span></h2>
-            <p class="section-subtitle mx-auto">Real feedback from participants who strengthened focus, leadership presence, and emotional wellness at work.</p>
+            <h2 id="testimonials-heading" class="section-title">What people <span class="text-gradient-gold">say</span></h2>
+            <p class="section-subtitle mx-auto">Feedback from people who have taken part in Mr. Anand Dhumal’s training programmes and learning activities.</p>
         </div>
         <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             @forelse ($testimonials as $testimonial)
@@ -365,7 +365,7 @@
                 <p class="eyebrow">Blog</p>
                 <h2 id="insights-heading" class="section-title">Practical ideas for <span class="text-gradient-gold">everyday growth</span></h2>
                 <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft sm:text-base">
-                    Simple insights on confidence, communication, leadership, learning, and balanced working life.
+                    Simple insights on confidence, communication, leadership, learning and building a balanced working life.
                 </p>
             </div>
             <a href="{{ route('blogs') }}" class="text-sm font-semibold text-gold-700 transition hover:text-gold-800">View all articles →</a>
@@ -404,7 +404,7 @@
             <div>
                 <p class="eyebrow">Gallery</p>
                 <h2 id="gallery-heading" class="section-title">Learning in <span class="text-gradient-gold">action</span></h2>
-                <p class="mt-2 max-w-xl text-sm text-ink-soft sm:text-base">Moments from training programmes, community activities, and Anand’s professional journey.</p>
+                <p class="mt-2 max-w-xl text-sm text-ink-soft sm:text-base">Moments from training programmes, community activities and Mr. Anand Dhumal’s professional journey.</p>
             </div>
             <a href="{{ route('gallery') }}" class="text-sm font-semibold text-gold-700 transition hover:text-gold-800">View gallery →</a>
         </div>
@@ -429,7 +429,7 @@
     <div class="container-site relative flex flex-col items-start justify-between gap-5 py-12 sm:flex-row sm:items-center sm:py-14">
         <div class="max-w-xl">
             <h2 class="font-display text-3xl text-white sm:text-4xl">Take a clear step towards <span class="bg-gradient-to-r from-gold-200 to-gold-400 bg-clip-text text-transparent">your goals</span></h2>
-            <p class="mt-3 text-stone-300">Build useful skills, strengthen your confidence, and bring greater purpose to how you work and live.</p>
+            <p class="mt-3 text-stone-300">Build useful skills, strengthen your confidence and bring greater purpose to the way you work and live.</p>
         </div>
         <button type="button" class="js-open-booking-modal btn-gold w-full shrink-0 sm:w-auto">Book a Session</button>
     </div>

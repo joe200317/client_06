@@ -7,7 +7,7 @@
 @include('partials.page-hero', [
     'eyebrow' => 'Blog',
     'title' => 'Practical Ideas for Everyday Growth',
-    'subtitle' => 'Simple insights on confidence, communication, leadership, learning, and building a balanced working life.',
+    'subtitle' => 'Read simple insights on confidence, communication, leadership, learning and building a balanced working life.',
     'image' => asset('images/static/blog-banner.jpg'),
     'imageAlt' => 'Blog insights by Anand Vinod Dhumal',
     'objectPosition' => 'object-[65%_center]',

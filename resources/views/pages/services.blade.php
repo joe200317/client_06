@@ -7,7 +7,7 @@
 @include('partials.page-hero', [
     'eyebrow' => 'Programs',
     'title' => 'Practical Skills for Personal and Professional Growth',
-    'subtitle' => 'Guided learning and exercises to help you find your next step — and move towards it with clarity.',
+    'subtitle' => 'Guided learning and practical exercises to help you find your next step — and move towards it with greater clarity.',
     'image' => asset('images/static/programs-banner.jpg'),
     'imageAlt' => 'Programs by Anand Vinod Dhumal',
     'objectPosition' => 'object-[68%_center]',

@@ -11,7 +11,9 @@ class PasswordController extends Controller
 {
     public function edit(): View
     {
-        return view('admin.administration.password');
+        return view('admin.administration.password', [
+            'admin' => auth()->user(),
+        ]);
     }
 
     public function update(UpdatePasswordRequest $request): RedirectResponse

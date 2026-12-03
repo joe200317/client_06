@@ -7,14 +7,14 @@
                 </span>
                 <div>
                     <p class="font-semibold text-white">Anand Vinod Dhumal</p>
-                    <p class="text-[10px] uppercase tracking-[0.16em] text-gold-400">Mind Trainer · Mentor · Coach</p>
+                    <p class="text-[10px] uppercase tracking-[0.16em] text-gold-400">Mind Trainer · Mentor · Author · Coach</p>
                 </div>
             </div>
             <p class="mt-4 max-w-xs text-sm leading-relaxed text-stone-400">
-                Practical learning for a stronger mindset, better skills, and meaningful growth.
+                Practical learning for a stronger mindset, better skills and meaningful growth.
             </p>
             <p class="mt-4 text-xs leading-relaxed text-stone-500">
-                Mind Training · Mentoring · Communication · Sales &amp; Marketing · Leadership · Youth Development
+                Mind Training · Mentoring · Communication · Sales and Marketing · Leadership · Youth Development
             </p>
         </div>
 

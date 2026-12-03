@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'About Anand Vinod Dhumal')
-@section('meta_description', 'Meet Anand Vinod Dhumal — mind trainer, mentor, author, and life, health and wellness coach from Pune, Maharashtra.')
+@section('meta_description', 'Meet Mr. Anand Vinod Dhumal — certified mentor, professional mind trainer, author and life, health and wellness coach from Wafgaon, Pune.')
 
 @section('content')
 @include('partials.page-hero', [
     'eyebrow' => 'About Anand',
     'title' => 'Experience That Connects Learning With Everyday Life',
-    'subtitle' => 'A certified mentor, mind trainer, author, and life, health and wellness coach helping people grow with clarity and purpose.',
+    'subtitle' => 'Mr. Anand Vinod Dhumal is a certified mentor, professional mind trainer, author and life, health and wellness coach.',
     'image' => asset('images/static/about-banner.jpg'),
     'imageAlt' => 'About Anand Vinod Dhumal',
     'objectPosition' => 'object-[62%_center]',
@@ -35,16 +35,22 @@
             <h2 class="section-title">From Wafgaon to a life of <span class="text-gradient-gold">practical teaching</span></h2>
             <div class="mt-4 space-y-3 leading-relaxed text-ink-soft">
                 <p>
-                    Born in Wafgaon, Pune, Anand grew up in a lower middle-class family as the eldest of five children. His father worked in a mill in Mumbai, and his mother managed the home.
+                    His approach draws on experience in hospital administration, sales, marketing and community learning.
                 </p>
                 <p>
-                    After graduation he worked in Mumbai, later returned to his village, and started a fruit-selling business. An opportunity at a blood bank opened the healthcare field, where he worked for ten years and also gained experience as a hospital Public Relations Officer.
+                    Born in Wafgaon in Pune, Maharashtra, Mr. Anand grew up in a lower middle-class family as the eldest of five children. His father worked in a mill in Mumbai and his mother managed the home.
                 </p>
                 <p>
-                    He completed a Postgraduate Diploma in Hospital Administration from Kamla Nehru Hospital, Pune. Since 2009, he has also been associated with a multinational health and wellness company in sales and marketing.
+                    After graduation, he began working in Mumbai. He later returned to his village and started a fruit-selling business. An opportunity at a blood bank introduced him to the healthcare field, where he worked for ten years and also gained experience as a hospital Public Relations Officer.
                 </p>
                 <p>
-                    Together with his wife, Anita, he travelled to Mumbai and Pune for training — and saw how much people near their village needed learning closer to home. They started a training office and established Anandvan Foundation, Peth, to support social causes. Through these efforts, they have helped more than 100 people learn.
+                    To strengthen his knowledge, he completed a Postgraduate Diploma in Hospital Administration from Kamla Nehru Hospital, Pune. Since 2009, he has also been associated with a multinational health and wellness company in sales and marketing.
+                </p>
+                <p>
+                    Mr. Anand and his wife, Anita, travelled to Mumbai and Pune to attend training programmes. Their experience highlighted the need for learning opportunities closer to their village. Together, they started an office offering training and established Anandvan Foundation, Peth, to support social causes.
+                </p>
+                <p>
+                    Through these efforts, they have helped more than 100 people learn. Anand continues to work towards making practical learning accessible to more people.
                 </p>
             </div>
             <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
@@ -73,8 +79,8 @@
         <div class="grid gap-4 md:grid-cols-3">
             @foreach ([
                 ['01', 'Understand', 'Start with your present situation and what you want to improve.'],
-                ['02', 'Practise', 'Build confidence, communication, and habits through guided exercises.'],
-                ['03', 'Apply', 'Carry skills into school, work, business, family, and community life.'],
+                ['02', 'Practise', 'Build confidence, communication and habits through guided exercises.'],
+                ['03', 'Apply', 'Carry skills into school, work, business, family and community life.'],
             ] as [$step, $title, $text])
                 <article class="card-soft relative overflow-hidden border-gold-100 bg-gradient-to-b from-white to-gold-50/40 p-5 sm:p-6">
                     <span class="font-display text-4xl text-gradient-gold">{{ $step }}</span>
@@ -90,7 +96,7 @@
     <div class="container-site flex flex-col items-start justify-between gap-6 py-14 sm:flex-row sm:items-center">
         <div>
             <h2 class="font-display text-3xl text-white">Take a clear step towards your goals</h2>
-            <p class="mt-2 text-stone-400">Build useful skills, strengthen confidence, and bring more purpose to how you work and live.</p>
+            <p class="mt-2 text-stone-400">Build useful skills, strengthen your confidence and bring greater purpose to the way you work and live.</p>
         </div>
         <div class="flex flex-wrap gap-3">
             <button type="button" class="js-open-booking-modal btn-gold">Book a Session</button>

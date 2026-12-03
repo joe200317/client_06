@@ -5,9 +5,9 @@
 
 @section('content')
 @include('partials.page-hero', [
-    'eyebrow' => 'Connect',
+    'eyebrow' => 'Contact',
     'title' => 'Discuss Your Learning Needs',
-    'subtitle' => 'Whether you want personal guidance, a student programme, or team training — share your goals and we will discuss a suitable way forward.',
+    'subtitle' => 'Whether you are seeking personal guidance, planning a student programme or arranging training for your team, share your goals with us. Tell us about your needs so we can discuss a suitable way forward.',
     'image' => asset('images/static/contact-banner.jpg'),
     'imageAlt' => 'Contact Anand Vinod Dhumal',
     'objectPosition' => 'object-[68%_center]',

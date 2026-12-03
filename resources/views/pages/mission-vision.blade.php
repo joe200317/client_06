@@ -20,7 +20,7 @@
             <p class="eyebrow">Mission</p>
             <h2 class="font-display text-2xl text-ink">Skill-based learning for the next generation</h2>
             <p class="mt-4 flex-1 leading-relaxed text-ink-soft">
-                To provide skill-based learning opportunities for children and young people in schools and colleges across India — so they can build confidence, useful skills, and a clearer path for their future.
+                To provide skill-based learning opportunities for children and young people in schools and colleges across India.
             </p>
         </article>
 
@@ -28,7 +28,7 @@
             <p class="eyebrow">Vision</p>
             <h2 class="font-display text-2xl text-ink">Stronger mindsets. Clearer futures.</h2>
             <p class="mt-4 flex-1 leading-relaxed text-ink-soft">
-                To help 10,000 Indians strengthen their mindset and build a future that reflects their goals, needs, and values — in personal life, work, and community.
+                To help 10,000 Indians strengthen their mindset and build a future that reflects their goals, needs and values.
             </p>
         </article>
 
@@ -36,7 +36,7 @@
             <p class="eyebrow">Future goal</p>
             <h2 class="font-display text-2xl text-ink">Wellness rooted in the village</h2>
             <p class="mt-4 flex-1 leading-relaxed text-ink-soft">
-                To establish a wellness and rehabilitation centre in his village within the next ten years — bringing care, learning, and hope closer to home.
+                To establish a wellness and rehabilitation centre in his village within the next ten years.
             </p>
         </article>
     </div>
@@ -88,10 +88,13 @@
             <p class="eyebrow">Anandvan Foundation, Peth</p>
             <h2 class="section-title">Supporting learning and <span class="text-gradient-gold">community growth</span></h2>
             <p class="mt-4 leading-relaxed text-ink-soft">
-                Anandvan Foundation grew from Anand and Anita Dhumal’s wish to make learning more accessible near their village. After travelling to Mumbai and Pune for training, they saw how hard it was for many people nearby to find the same opportunities.
+                Anandvan Foundation, Peth, grew from Mr. Anand and Mrs. Anita Dhumal’s wish to make learning more accessible to people near their village.
             </p>
             <p class="mt-3 leading-relaxed text-ink-soft">
-                Together they started a training office and the foundation to support social causes. Through these efforts, they have helped more than 100 people learn. The focus continues: reach more people, create useful opportunities, and keep growth close to community life.
+                Having travelled to other cities for training, they understood the challenges faced by those with limited opportunities nearby. Their efforts have helped more than 100 people learn through training and community activities.
+            </p>
+            <p class="mt-3 leading-relaxed text-ink-soft">
+                The foundation supports social causes with a continued focus on reaching more people and creating useful opportunities for growth.
             </p>
             <div class="mt-6 grid grid-cols-2 gap-3">
                 <div class="rounded-xl border border-gold-100 bg-gold-50/70 p-4">
@@ -113,7 +116,7 @@
     <div class="container-site relative flex flex-col items-start justify-between gap-6 py-14 sm:flex-row sm:items-center">
         <div class="max-w-xl">
             <h2 class="font-display text-3xl text-white">Take a clear step towards your goals</h2>
-            <p class="mt-2 text-stone-300">Build useful skills, strengthen your confidence, and bring greater purpose to how you work and live.</p>
+            <p class="mt-2 text-stone-300">Build useful skills, strengthen your confidence and bring greater purpose to the way you work and live.</p>
         </div>
         <div class="flex flex-wrap gap-3">
             <button type="button" class="js-open-booking-modal btn-gold">Book a Session</button>

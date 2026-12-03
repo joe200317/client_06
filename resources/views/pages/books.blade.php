@@ -7,7 +7,7 @@
 @include('partials.page-hero', [
     'eyebrow' => 'Books',
     'title' => 'Let Your Mindset Upgrade Your Future',
-    'subtitle' => 'By Anand Vinod Dhumal — personal growth connected with practical action across twenty clear chapters.',
+    'subtitle' => 'By Anand Vinod Dhumal — success becomes more meaningful when you understand what you want it to bring into your life.',
     'image' => asset('images/static/books-banner.jpg'),
     'imageAlt' => 'Book by Anand Vinod Dhumal',
     'objectPosition' => 'object-[70%_center]',

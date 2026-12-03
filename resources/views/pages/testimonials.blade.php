@@ -7,7 +7,7 @@
 @include('partials.page-hero', [
     'eyebrow' => 'Stories',
     'title' => 'Participant Experiences',
-    'subtitle' => 'Feedback from people who have taken part in Anand’s training programmes and learning activities.',
+    'subtitle' => 'Explore feedback from people who have taken part in Mr. Anand Dhumal’s training programmes and learning activities.',
     'image' => asset('images/static/testimonials-banner.jpg'),
     'imageAlt' => 'Participant experiences',
     'objectPosition' => 'object-[70%_center]',
