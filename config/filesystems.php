@@ -72,6 +72,14 @@ return [
             'options' => [
                 'ACL' => '',
             ],
+            'http' => [
+                'connect_timeout' => (float) env('AWS_CONNECT_TIMEOUT', 10),
+                'timeout' => (float) env('AWS_REQUEST_TIMEOUT', 60),
+            ],
+            'retries' => [
+                'mode' => 'standard',
+                'max_attempts' => (int) env('AWS_MAX_ATTEMPTS', 2),
+            ],
             'throw' => true,
             'report' => true,
         ],

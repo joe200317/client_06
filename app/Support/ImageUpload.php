@@ -37,8 +37,14 @@ class ImageUpload
     public static function store(UploadedFile $file, string $directory, string $field = 'image'): string
     {
         $disk = self::disk();
+        $previousLimit = (int) ini_get('max_execution_time');
 
         try {
+            // S3 uploads from slower networks can exceed the default 30s PHP limit.
+            if ($previousLimit > 0 && $previousLimit < 120) {
+                set_time_limit(120);
+            }
+
             // Do not send object ACL/visibility — many S3 buckets use "Bucket owner enforced".
             $path = Storage::disk($disk)->putFile($directory, $file);
         } catch (Throwable $exception) {
@@ -52,6 +58,10 @@ class ImageUpload
             throw ValidationException::withMessages([
                 $field => self::friendlyUploadMessage($exception),
             ]);
+        } finally {
+            if ($previousLimit > 0) {
+                set_time_limit($previousLimit);
+            }
         }
 
         if (! is_string($path) || $path === '') {
@@ -75,9 +85,12 @@ class ImageUpload
             return $existingPath;
         }
 
+        // Upload the replacement first so a failed upload does not wipe the current image,
+        // and so slow S3 deletes do not block the new write.
+        $newPath = self::store($file, $directory, $field);
         self::delete($existingPath);
 
-        return self::store($file, $directory, $field);
+        return $newPath;
     }
 
     public static function sync(?string $existingPath, ?UploadedFile $file, string $directory, bool $remove = false, string $field = 'image'): ?string
@@ -107,13 +120,10 @@ class ImageUpload
             return;
         }
 
-        foreach (array_unique([self::disk(), 's3', 'public']) as $diskName) {
+        // Avoid Storage::exists() round-trips — they can hang on slow S3 links.
+        foreach (array_unique([self::disk(), 'public']) as $diskName) {
             try {
-                $disk = Storage::disk($diskName);
-
-                if ($disk->exists($key)) {
-                    $disk->delete($key);
-                }
+                Storage::disk($diskName)->delete($key);
             } catch (Throwable $exception) {
                 Log::warning('Image delete skipped.', [
                     'disk' => $diskName,
@@ -251,6 +261,10 @@ class ImageUpload
 
         if (Str::contains($message, ['accesscontrollistnotsupported', 'bucket does not allow acls'])) {
             return 'Photo could not be uploaded because the storage bucket blocks object ACLs. Please ask your developer to update the upload settings.';
+        }
+
+        if (Str::contains($message, ['timed out', 'timeout', 'curl error 28', 'maximum execution time'])) {
+            return 'Photo upload timed out while contacting storage. Please try a smaller image or check your internet connection and submit again.';
         }
 
         return 'We could not upload this photo right now. Please try a smaller JPG/PNG image and submit again.';
