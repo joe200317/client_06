@@ -48,11 +48,11 @@
                     </p>
                     <p class="rounded-xl border border-gold-100 bg-white/80 px-3.5 py-3">
                         <span class="block text-xs font-semibold uppercase tracking-wider text-gold-600">Phone</span>
-                        <a href="tel:+919876543210" class="mt-1 block text-ink hover:text-gold-700">+91 98765 43210</a>
+                        <a href="tel:+919876543210" class="mt-1 block text-ink hover:text-gold-700">+91 98226 10393</a>
                     </p>
                     <p class="rounded-xl border border-gold-100 bg-white/80 px-3.5 py-3">
                         <span class="block text-xs font-semibold uppercase tracking-wider text-gold-600">Email</span>
-                        <a href="mailto:hello@mindtraining.in" class="mt-1 block text-ink hover:text-gold-700">hello@mindtraining.in</a>
+                        <a href="mailto:hello@mindtraining.in" class="mt-1 block text-ink hover:text-gold-700">anand140580@gmail.com</a>
                     </p>
                     <p class="rounded-xl border border-gold-100 bg-white/80 px-3.5 py-3">
                         <span class="block text-xs font-semibold uppercase tracking-wider text-gold-600">Hours</span>
