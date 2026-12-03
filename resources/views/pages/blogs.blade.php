@@ -1,15 +1,15 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Blog')
-@section('meta_description', 'Insights for a balanced mind — articles on leadership, focus, emotional wellness, and mindful productivity.')
+@section('meta_description', 'Practical ideas for everyday growth — confidence, communication, leadership, learning, and balanced working life.')
 
 @section('content')
 @include('partials.page-hero', [
-    'eyebrow' => 'Insights',
-    'title' => 'Insights & Articles',
-    'subtitle' => 'Practical ideas to help you lead with clarity and calm.',
+    'eyebrow' => 'Blog',
+    'title' => 'Practical Ideas for Everyday Growth',
+    'subtitle' => 'Simple insights on confidence, communication, leadership, learning, and building a balanced working life.',
     'image' => asset('images/static/blog-banner.jpg'),
-    'imageAlt' => 'Golden ideas for leadership and mindful growth',
+    'imageAlt' => 'Blog insights by Anand Vinod Dhumal',
     'objectPosition' => 'object-[65%_center]',
 ])
 
@@ -65,7 +65,7 @@
                 <div class="flex flex-1 flex-col p-5">
                     <p class="text-xs font-medium text-gold-600">
                         @if ($blog->published_at)
-                            {{ $blog->published_at->format('d M Y') }}
+                            {{ \App\Support\AppDateTime::date($blog->published_at) }}
                         @else
                             Insight
                         @endif

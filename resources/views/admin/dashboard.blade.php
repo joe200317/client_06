@@ -72,7 +72,7 @@
                             </td>
                             <td class="px-2 py-3">{{ $contact->email }}</td>
                             <td class="px-2 py-3">{{ $contact->program ?? '—' }}</td>
-                            <td class="px-2 py-3">{{ $contact->created_at->format('d M Y') }}</td>
+                            <td class="px-2 py-3">{{ \App\Support\AppDateTime::date($contact->created_at) }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -116,7 +116,7 @@
                             </td>
                             <td class="px-2 py-3">{{ $booking->category->value }}</td>
                             <td class="px-2 py-3">{{ $booking->program ?? '—' }}</td>
-                            <td class="px-2 py-3">{{ $booking->created_at->format('d M Y') }}</td>
+                            <td class="px-2 py-3">{{ \App\Support\AppDateTime::date($booking->created_at) }}</td>
                         </tr>
                     @empty
                         <tr>

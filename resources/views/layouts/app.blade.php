@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="@yield('meta_description', 'Mind Training — Corporate Mind Wellness for leadership excellence, focus, and sustainable growth.')">
-    <title>@yield('title', 'Mind Training') — Corporate Mind Wellness</title>
+    <meta name="description" content="@yield('meta_description', 'Anand Vinod Dhumal — Mind Trainer, Mentor, Author, and Life, Health & Wellness Coach helping students, professionals, and business owners grow with clarity.')">
+    <title>@yield('title', 'Anand Vinod Dhumal') — Mind Trainer | Mentor | Author</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">

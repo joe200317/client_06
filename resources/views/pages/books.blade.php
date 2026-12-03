@@ -1,15 +1,15 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Books')
-@section('meta_description', 'Explore books and reading resources from Mind Training.')
+@section('meta_description', 'Let Your Mindset Upgrade Your Future by Anand Vinod Dhumal — practical chapters on self-belief, habits, family, skills, leadership, and growth.')
 
 @section('content')
 @include('partials.page-hero', [
-    'eyebrow' => 'Library',
-    'title' => 'Books',
-    'subtitle' => 'Curated reads and resources to deepen your practice beyond the training room.',
+    'eyebrow' => 'Books',
+    'title' => 'Let Your Mindset Upgrade Your Future',
+    'subtitle' => 'By Anand Vinod Dhumal — personal growth connected with practical action across twenty clear chapters.',
     'image' => asset('images/static/books-banner.jpg'),
-    'imageAlt' => 'Golden garden of learning with books and growth icons',
+    'imageAlt' => 'Book by Anand Vinod Dhumal',
     'objectPosition' => 'object-[70%_center]',
 ])
 

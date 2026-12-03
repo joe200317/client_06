@@ -1,15 +1,15 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Programs')
-@section('meta_description', 'Explore Mind Training programs including 1-to-1 coaching, corporate training, productivity, and emotional wellness.')
+@section('meta_description', 'Practical programs with Anand Vinod Dhumal — mindset, communication, youth development, sales, leadership, and life balance.')
 
 @section('content')
 @include('partials.page-hero', [
     'eyebrow' => 'Programs',
-    'title' => 'Our Programs',
-    'subtitle' => 'Structured mind training for individuals, teams, and organizations seeking clarity, resilience, and high performance.',
+    'title' => 'Practical Skills for Personal and Professional Growth',
+    'subtitle' => 'Guided learning and exercises to help you find your next step — and move towards it with clarity.',
     'image' => asset('images/static/programs-banner.jpg'),
-    'imageAlt' => 'Path of growth and mind training at golden hour',
+    'imageAlt' => 'Programs by Anand Vinod Dhumal',
     'objectPosition' => 'object-[68%_center]',
 ])
 

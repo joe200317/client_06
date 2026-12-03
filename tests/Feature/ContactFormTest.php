@@ -16,8 +16,9 @@ class ContactFormTest extends TestCase
             'name' => 'Asha Verma',
             'email' => 'asha@example.com',
             'mobile' => '9876543210',
-            'program' => 'Corporate Programs',
-            'message' => 'Please share details for a team workshop.',
+            'organization' => 'ABC College',
+            'program' => 'Student and Youth Development',
+            'message' => 'Please share details for a student workshop.',
         ];
 
         $this->post(route('contact.store'), $payload)
@@ -26,7 +27,8 @@ class ContactFormTest extends TestCase
 
         $this->assertDatabaseHas('contact_submissions', [
             'email' => 'asha@example.com',
-            'program' => 'Corporate Programs',
+            'organization' => 'ABC College',
+            'program' => 'Student and Youth Development',
         ]);
 
         $this->assertSame(1, ContactSubmission::count());

@@ -7,7 +7,7 @@
 @include('partials.page-hero', [
     'eyebrow' => $blog->category ?? 'Insight',
     'title' => $blog->title,
-    'subtitle' => ($blog->category ?? 'Mindfulness').($blog->published_at ? ' · '.$blog->published_at->format('d M Y') : ''),
+    'subtitle' => ($blog->category ?? 'Mindfulness').($blog->published_at ? ' · '.\App\Support\AppDateTime::date($blog->published_at) : ''),
     'image' => $blog->image_url ?? asset('images/static/blog-banner.jpg'),
     'imageAlt' => $blog->title,
 ])
@@ -44,7 +44,7 @@
                 {{ $blog->category ?? 'Mindfulness' }}
             </span>
             @if ($blog->published_at)
-                <span class="text-sm text-ink-soft">{{ $blog->published_at->format('d M Y') }}</span>
+                <span class="text-sm text-ink-soft">{{ \App\Support\AppDateTime::date($blog->published_at) }}</span>
             @endif
         </div>
 

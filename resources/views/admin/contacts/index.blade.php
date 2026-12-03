@@ -35,7 +35,7 @@
                         <td class="px-2 py-3">{{ $contact->email }}</td>
                         <td class="px-2 py-3">{{ $contact->mobile ?? '—' }}</td>
                         <td class="px-2 py-3">{{ $contact->program ?? '—' }}</td>
-                        <td class="px-2 py-3">{{ $contact->created_at->format('d M Y, h:i A') }}</td>
+                        <td class="px-2 py-3">{{ \App\Support\AppDateTime::dateTime($contact->created_at) }}</td>
                         <td class="px-2 py-3">
                             <div class="flex flex-wrap gap-2">
                                 <a href="{{ route('admin.contacts.show', $contact) }}" class="admin-btn-outline">View</a>

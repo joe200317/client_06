@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
     'name',
     'email',
     'mobile',
+    'organization',
     'program',
     'message',
     'is_read',

@@ -33,7 +33,7 @@
                     <tr class="border-b border-slate-100">
                         <td class="px-2 py-3 font-medium">{{ $blog->title }}</td>
                         <td class="px-2 py-3">{{ $blog->category ?? '—' }}</td>
-                        <td class="px-2 py-3">{{ $blog->published_at?->format('d M Y') ?? '—' }}</td>
+                        <td class="px-2 py-3">{{ \App\Support\AppDateTime::date($blog->published_at) }}</td>
                         <td class="px-2 py-3">@include('admin.partials.status-badge', ['active' => $blog->is_published])</td>
                         <td class="px-2 py-3">
                             <div class="flex flex-wrap gap-2">

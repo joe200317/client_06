@@ -2,7 +2,7 @@
 
 @section('title', 'Contact Details')
 @section('heading', 'Contact Message')
-@section('subheading', 'Submitted on '.$contact->created_at->format('d M Y, h:i A'))
+@section('subheading', 'Submitted on '.\App\Support\AppDateTime::dateTime($contact->created_at))
 
 @section('content')
 <div class="admin-card max-w-3xl space-y-5">
@@ -20,6 +20,10 @@
             <p class="mt-1 font-medium">{{ $contact->mobile ?? '—' }}</p>
         </div>
         <div>
+            <p class="text-xs uppercase tracking-wide text-slate-500">Organisation</p>
+            <p class="mt-1 font-medium">{{ $contact->organization ?? '—' }}</p>
+        </div>
+        <div class="sm:col-span-2">
             <p class="text-xs uppercase tracking-wide text-slate-500">Program</p>
             <p class="mt-1 font-medium">{{ $contact->program ?? '—' }}</p>
         </div>

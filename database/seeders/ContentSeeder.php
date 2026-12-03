@@ -18,205 +18,199 @@ class ContentSeeder extends Seeder
         User::query()->updateOrCreate(
             ['email' => 'admin@mindtraining.in'],
             [
-                'name' => 'Mind Training Admin',
+                'name' => 'Anand Admin',
                 'password' => Hash::make('password'),
             ]
         );
 
+        Service::query()->delete();
+        Blog::query()->delete();
+        Testimonial::query()->delete();
+        GalleryItem::query()->delete();
+        Book::query()->delete();
+
         $services = [
             [
-                'title' => '1-to-1 Mind Training',
-                'slug' => '1-to-1-mind-training',
-                'short_description' => 'Personalized coaching to sharpen focus, reduce mental noise, and elevate leadership presence.',
-                'description' => "Our 1-to-1 Mind Training sessions are designed for professionals who want deep, personalized growth.\n\nTogether we work on attention training, emotional regulation, decision clarity, and sustainable performance habits.\n\nIdeal for founders, senior leaders, and high-potential professionals seeking lasting transformation.",
-                'image' => '/images/static/facilitator.jpg',
+                'title' => 'Mindset and Self-Belief',
+                'slug' => 'mindset-and-self-belief',
+                'short_description' => 'Understand how your thoughts shape decisions, question limiting beliefs, and build confidence through preparation and action.',
+                'description' => "Your thoughts quietly shape every choice you make.\n\nIn this program, you learn to notice limiting beliefs, recognise your strengths, and build real confidence through preparation and action — not empty motivation.\n\nIdeal if you want clearer decisions and a stronger sense of self.",
+                'image' => '/images/static/insight.jpg',
                 'sort_order' => 1,
             ],
             [
-                'title' => 'Corporate Programs',
-                'slug' => 'corporate-programs',
-                'short_description' => 'Team workshops that build focus, collaboration, and resilient workplace culture.',
-                'description' => "Corporate Programs bring practical mind training into your organization.\n\nWe design workshops and multi-session journeys for leadership teams, managers, and employees — covering mindfulness, communication, stress mastery, and high-performance habits.\n\nEvery program is tailored to your business goals and culture.",
-                'image' => '/images/static/workshop.jpg',
+                'title' => 'Communication and Presentation Skills',
+                'slug' => 'communication-and-presentation-skills',
+                'short_description' => 'Explain ideas clearly, listen with attention, and speak confidently in meetings, presentations, and everyday conversations.',
+                'description' => "Clear communication opens doors at work and in life.\n\nYou will practise explaining ideas simply, listening with attention, and speaking with confidence in meetings, presentations, and everyday conversations.\n\nA warm, practical space to find your voice.",
+                'image' => '/images/static/collaboration.jpg',
                 'sort_order' => 2,
             ],
             [
-                'title' => 'Productivity & Time Management',
-                'slug' => 'productivity-time-management',
-                'short_description' => 'Train your mind to prioritize clearly, execute deeply, and protect energy across the workday.',
-                'description' => "Productivity is not about doing more — it is about directing attention wisely.\n\nThis program helps professionals build intentional schedules, reduce distraction loops, and create focused work rhythms that improve results without burnout.",
-                'image' => '/images/static/productivity.jpg',
+                'title' => 'Student and Youth Development',
+                'slug' => 'student-and-youth-development',
+                'short_description' => 'Help young people understand their interests, improve learning habits, and make responsible choices for the future.',
+                'description' => "Young people need guidance that feels practical and kind.\n\nThis program helps students understand their interests, improve learning habits, and build skills that support better choices in education and future work.\n\nBuilt for schools, colleges, and youth groups.",
+                'image' => '/images/static/writing.jpg',
                 'sort_order' => 3,
             ],
             [
-                'title' => 'Stress & Emotional Wellness',
-                'slug' => 'stress-emotional-wellness',
-                'short_description' => 'Build emotional balance and resilience for high-pressure roles and modern work life.',
-                'description' => "Stress & Emotional Wellness training equips you with tools to stay grounded under pressure.\n\nParticipants learn breath-based regulation, cognitive reframing, and practical rituals that restore calm, improve relationships, and protect long-term wellbeing.",
-                'image' => '/images/static/meditation.jpg',
+                'title' => 'Sales and Marketing Skills',
+                'slug' => 'sales-and-marketing-skills',
+                'short_description' => 'Identify customer needs, present suitable solutions, and follow up professionally with trust and clarity.',
+                'description' => "Good sales start with understanding people.\n\nLearn to identify customer needs, present suitable solutions, and follow up professionally. Build trust through clear information and reliable service — skills drawn from real market experience.",
+                'image' => '/images/static/productivity.jpg',
                 'sort_order' => 4,
+            ],
+            [
+                'title' => 'Team Building and Leadership',
+                'slug' => 'team-building-and-leadership',
+                'short_description' => 'Improve cooperation with clear goals, defined responsibilities, useful feedback, and ownership.',
+                'description' => "Strong teams grow when goals, roles, and feedback are clear.\n\nThis program helps leaders and team members cooperate better, take ownership of their work, and develop the confidence and judgement needed for everyday leadership.",
+                'image' => '/images/static/teamwork.jpg',
+                'sort_order' => 5,
+            ],
+            [
+                'title' => 'Healthy Habits and Life Balance',
+                'slug' => 'healthy-habits-and-life-balance',
+                'short_description' => 'Build manageable routines that make space for health, relationships, and personal needs.',
+                'description' => "Progress feels better when life stays balanced.\n\nReview how work, rest, and personal responsibilities fit into your day. Build manageable routines that protect your health, relationships, and personal needs — without guilt or extremes.",
+                'image' => '/images/static/meditation.jpg',
+                'sort_order' => 6,
             ],
         ];
 
         foreach ($services as $service) {
-            Service::query()->updateOrCreate(['slug' => $service['slug']], $service + ['is_active' => true]);
+            Service::query()->create($service + ['is_active' => true]);
         }
 
         $blogs = [
             [
-                'title' => 'A Calm Mind Leads to Better Decisions',
-                'slug' => 'a-calm-mind-leads-to-better-decisions',
-                'excerpt' => 'Why mental stillness is a competitive advantage for modern leaders making high-stakes choices.',
-                'content' => "In fast-moving workplaces, leaders are rewarded for speed. Yet the best decisions rarely come from urgency alone.\n\nA calm mind expands perspective. It helps you notice bias, hear what others are really saying, and choose actions that serve both people and performance.\n\nMind training is not about slowing ambition — it is about sharpening judgment.",
+                'title' => 'Build Confidence With Small Daily Actions',
+                'slug' => 'build-confidence-with-small-daily-actions',
+                'excerpt' => 'Confidence grows when you prepare well and take the next clear step — not when you wait to feel ready.',
+                'content' => "Many people wait to feel confident before they begin. In truth, confidence usually follows action.\n\nStart with one small preparation step each day — practise a short introduction, write a clearer message, or review what went well yesterday. Over time, these habits strengthen self-belief in a natural way.\n\nYou do not need a perfect plan. You need a next step you can take today.",
                 'image' => '/images/static/insight.jpg',
-                'category' => 'Leadership',
-                'published_at' => now()->subDays(12),
+                'category' => 'Confidence',
+                'published_at' => now()->subDays(10),
             ],
             [
-                'title' => 'Focus Is a Trainable Skill',
-                'slug' => 'focus-is-a-trainable-skill',
-                'excerpt' => 'Attention is not fixed. With deliberate practice, professionals can rebuild deep focus in a distracted world.',
-                'content' => "Most professionals underestimate how trainable focus really is.\n\nThrough short daily practices — single-tasking drills, breath awareness, and intentional breaks — you can reclaim attention and improve the quality of your work.\n\nThe goal is not perfection. The goal is consistent presence.",
-                'image' => '/images/static/writing.jpg',
-                'category' => 'Productivity',
-                'published_at' => now()->subDays(8),
-            ],
-            [
-                'title' => 'Building Emotional Strength at Work',
-                'slug' => 'building-emotional-strength-at-work',
-                'excerpt' => 'Emotional wellness is not soft. It is the foundation of resilient teams and sustainable excellence.',
-                'content' => "Teams that can name stress, recover quickly, and communicate with empathy outperform those that ignore emotional realities.\n\nEmotional strength means staying steady when pressure rises — and creating space for others to do the same.\n\nMind training makes this possible through awareness, regulation, and practice.",
+                'title' => 'Speak So People Can Understand You',
+                'slug' => 'speak-so-people-can-understand-you',
+                'excerpt' => 'Clear communication is a skill you can practise — in meetings, classrooms, and everyday conversations.',
+                'content' => "When your ideas matter, clarity matters more than big words.\n\nPause, organise your point, and speak simply. Listen with attention before you reply. These habits help in presentations, team discussions, and family conversations alike.\n\nCommunication improves with practise — and a little patience with yourself.",
                 'image' => '/images/static/collaboration.jpg',
-                'category' => 'Wellness',
-                'published_at' => now()->subDays(3),
+                'category' => 'Communication',
+                'published_at' => now()->subDays(6),
+            ],
+            [
+                'title' => 'Balance Work, Health, and Family',
+                'slug' => 'balance-work-health-and-family',
+                'excerpt' => 'Meaningful growth includes your health and relationships — not only your professional goals.',
+                'content' => "A busy calendar can quietly push health and family to the side. Lasting progress needs space for all three.\n\nLook at your week honestly. Protect rest. Keep simple routines for movement and meals. Give relationships their rightful place.\n\nWhen your days feel more balanced, your work often becomes clearer too.",
+                'image' => '/images/static/calm.jpg',
+                'category' => 'Life Balance',
+                'published_at' => now()->subDays(2),
             ],
         ];
 
         foreach ($blogs as $blog) {
-            Blog::query()->updateOrCreate(
-                ['slug' => $blog['slug']],
-                $blog + ['author' => 'Mind Training', 'is_published' => true]
-            );
+            Blog::query()->create($blog + [
+                'author' => 'Anand Vinod Dhumal',
+                'is_published' => true,
+            ]);
         }
 
         $testimonials = [
             [
-                'name' => 'Ananya Sharma',
-                'role' => 'Corporate Professional',
+                'name' => 'Training Participant',
+                'role' => 'Working Professional',
                 'company' => 'Pune',
-                'quote' => 'The 1-to-1 sessions helped me manage pressure with clarity. I am more focused in meetings and far more present with my team.',
+                'quote' => 'Anand Sir’s sessions helped me speak with more clarity at work. I feel more prepared and less hesitant in meetings.',
                 'rating' => 5,
                 'sort_order' => 1,
             ],
             [
-                'name' => 'Rohit Mehta',
-                'role' => 'Entrepreneur',
-                'company' => 'Mumbai',
-                'quote' => 'Mind Training gave our leadership group practical tools we still use every week. The impact on decision quality has been remarkable.',
+                'name' => 'Youth Participant',
+                'role' => 'Student',
+                'company' => 'Maharashtra',
+                'quote' => 'The training was practical and easy to relate to. I understood my strengths better and started building better learning habits.',
                 'rating' => 5,
                 'sort_order' => 2,
             ],
             [
-                'name' => 'Priya Nair',
-                'role' => 'Team Lead',
-                'company' => 'Bengaluru',
-                'quote' => 'Our team communication improved within weeks. People are calmer, more intentional, and more supportive of one another.',
+                'name' => 'Business Owner',
+                'role' => 'Entrepreneur',
+                'company' => 'Peth',
+                'quote' => 'Our team communication improved after the sessions. Goals became clearer and people took more ownership of their work.',
                 'rating' => 5,
                 'sort_order' => 3,
             ],
         ];
 
         foreach ($testimonials as $testimonial) {
-            Testimonial::query()->updateOrCreate(
-                ['name' => $testimonial['name'], 'role' => $testimonial['role']],
-                $testimonial + ['is_active' => true]
-            );
+            Testimonial::query()->create($testimonial + ['is_active' => true]);
         }
 
         $gallery = [
             [
-                'title' => 'Leadership Workshop',
-                'image' => '/images/static/meeting.jpg',
-                'caption' => 'Corporate leadership cohort in session',
-                'category' => 'Workshops',
+                'title' => 'Training Programme',
+                'image' => '/images/static/workshop.jpg',
+                'caption' => 'Practical learning in session',
+                'category' => 'Training',
                 'sort_order' => 1,
             ],
             [
-                'title' => 'Guided Mindfulness',
-                'image' => '/images/static/calm.jpg',
-                'caption' => 'Breath and awareness practice',
-                'category' => 'Sessions',
+                'title' => 'Community Learning',
+                'image' => '/images/static/team.jpg',
+                'caption' => 'Learning closer to home',
+                'category' => 'Community',
                 'sort_order' => 2,
             ],
             [
-                'title' => 'Team Collaboration',
-                'image' => '/images/static/teamwork.jpg',
-                'caption' => 'Building aligned high-trust teams',
-                'category' => 'Corporate',
+                'title' => 'Team Discussion',
+                'image' => '/images/static/meeting.jpg',
+                'caption' => 'Building clarity together',
+                'category' => 'Programs',
                 'sort_order' => 3,
             ],
             [
-                'title' => 'Executive Coaching',
-                'image' => '/images/static/portrait.jpg',
-                'caption' => 'One-to-one clarity coaching',
-                'category' => 'Coaching',
+                'title' => 'Mentoring Moment',
+                'image' => '/images/static/facilitator.jpg',
+                'caption' => 'Guided personal growth',
+                'category' => 'Mentoring',
                 'sort_order' => 4,
             ],
             [
-                'title' => 'Outdoor Reflection',
-                'image' => '/images/static/meditation.jpg',
-                'caption' => 'Nature-supported mindfulness practice',
-                'category' => 'Wellness',
+                'title' => 'Youth Development',
+                'image' => '/images/static/writing.jpg',
+                'caption' => 'Skills for students and young people',
+                'category' => 'Youth',
                 'sort_order' => 5,
             ],
             [
-                'title' => 'Strategy & Stillness',
+                'title' => 'Professional Journey',
                 'image' => '/images/static/conference.jpg',
-                'caption' => 'Integrating calm into high performance',
-                'category' => 'Programs',
+                'caption' => 'From training rooms to everyday life',
+                'category' => 'Journey',
                 'sort_order' => 6,
             ],
         ];
 
         foreach ($gallery as $item) {
-            GalleryItem::query()->updateOrCreate(
-                ['title' => $item['title']],
-                $item + ['is_active' => true]
-            );
+            GalleryItem::query()->create($item + ['is_active' => true]);
         }
 
-        $books = [
-            [
-                'title' => 'The Focused Leader',
-                'slug' => 'the-focused-leader',
-                'author' => 'Mind Training Collective',
-                'description' => "A practical guide to training attention, making clearer decisions, and leading with calm authority in demanding environments.\n\nIncludes daily practices, reflection prompts, and frameworks used in our corporate programs.",
-                'cover_image' => '/images/static/book-cover-1.jpg',
-                'price' => 499,
-                'sort_order' => 1,
-            ],
-            [
-                'title' => 'Calm Under Pressure',
-                'slug' => 'calm-under-pressure',
-                'author' => 'Mind Training Collective',
-                'description' => "Learn how to regulate stress responses, rebuild emotional resilience, and stay grounded when stakes are high.\n\nWritten for professionals who want strength without burnout.",
-                'cover_image' => '/images/static/books.jpg',
-                'price' => 449,
-                'sort_order' => 2,
-            ],
-            [
-                'title' => 'Habits of a Clear Mind',
-                'slug' => 'habits-of-a-clear-mind',
-                'author' => 'Mind Training Collective',
-                'description' => "Small daily habits that compound into sharper thinking, better energy, and more meaningful work.\n\nA companion resource for anyone beginning a mind training journey.",
-                'cover_image' => '/images/static/book-cover-3.jpg',
-                'price' => 399,
-                'sort_order' => 3,
-            ],
-        ];
-
-        foreach ($books as $book) {
-            Book::query()->updateOrCreate(['slug' => $book['slug']], $book + ['is_active' => true]);
-        }
+        Book::query()->create([
+            'title' => 'Let Your Mindset Upgrade Your Future',
+            'slug' => 'let-your-mindset-upgrade-your-future',
+            'author' => 'Anand Vinod Dhumal',
+            'description' => "Success becomes more meaningful when you understand what you want it to bring into your life.\n\nIn Let Your Mindset Upgrade Your Future, Anand Vinod Dhumal connects personal growth with practical action. Across twenty chapters, the book explores self-belief, healthy habits, family relationships, useful skills, leadership, and business growth.\n\nStories, exercises, and clear points help you relate each lesson to your own circumstances.\n\nDiscover yourself and build your foundation. Turn your mindset into progress. Build success that gives you freedom — for yourself, your family, and the life you want to create.",
+            'cover_image' => '/images/static/book-cover-1.jpg',
+            'price' => null,
+            'purchase_url' => null,
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
     }
 }

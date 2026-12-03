@@ -1,72 +1,82 @@
 @extends('layouts.app')
 
-@section('title', 'Corporate Mind Training & Leadership Wellness Programs')
-@section('meta_description', 'Mind Training delivers SEO-ready corporate mind wellness programs for leadership excellence — improve focus, emotional balance, productivity, and sustainable high performance for professionals and teams across India.')
+@section('title', 'Home')
+@section('meta_description', 'Build a stronger mindset with Anand Vinod Dhumal — practical guidance for confidence, communication, and personal and professional growth.')
 
 @section('content')
 {{-- Full-bleed golden hero --}}
-<section class="hero-panel relative min-h-[78vh] overflow-hidden sm:min-h-[82vh] lg:min-h-[88vh]">
+<section class="hero-panel relative overflow-hidden">
     <div class="absolute inset-0">
         <img
             src="{{ asset('images/static/hero-meditation.jpg') }}"
             alt="Mindful meditation at sunrise for corporate mind wellness"
-            class="h-full w-full object-cover object-[68%_center] sm:object-[72%_center] lg:object-center"
+            class="h-full w-full object-cover object-[88%_38%] sm:object-[72%_center] lg:object-center"
             width="2000"
             height="1200"
             fetchpriority="high"
         >
-        <div class="absolute inset-0 bg-gradient-to-r from-ink/88 via-ink/55 to-ink/20 sm:from-ink/82 sm:via-ink/45 sm:to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/25"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_40%,rgba(212,183,106,0.22),transparent_45%)]"></div>
+        {{-- Mobile: soft top for copy, clear middle for face, dark bottom for buttons --}}
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/15 to-black/85 sm:hidden"></div>
+        <div class="absolute inset-0 hidden sm:block sm:bg-gradient-to-r sm:from-ink/82 sm:via-ink/45 sm:to-ink/15"></div>
+        <div class="absolute inset-0 hidden bg-gradient-to-t from-ink/55 via-transparent to-ink/20 sm:block"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_30%,rgba(212,183,106,0.16),transparent_50%)]"></div>
     </div>
 
-    <div class="container-site relative flex min-h-[78vh] flex-col justify-between gap-10 py-12 sm:min-h-[82vh] sm:justify-center sm:gap-0 sm:py-16 lg:min-h-[88vh] lg:py-20">
-        <div class="max-w-xl animate-[fadeUp_0.8s_ease-out_both] sm:max-w-2xl lg:max-w-3xl">
-            <p class="mb-3 inline-flex max-w-full items-center gap-2 rounded-full border border-gold-300/40 bg-gold-500/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-100 backdrop-blur-sm sm:text-xs sm:tracking-[0.22em]">
+    <div class="container-site relative flex min-h-[100svh] flex-col py-6 sm:min-h-[82vh] sm:justify-center sm:py-16 lg:min-h-[88vh] lg:py-20">
+        {{-- Mobile: copy on top --}}
+        <div class="relative z-10 w-full max-w-xl animate-[fadeUp_0.8s_ease-out_both] sm:hidden">
+            <p class="mb-2.5 inline-flex max-w-[calc(100%-0.5rem)] items-center gap-2 rounded-full border border-gold-300/40 bg-black/35 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-gold-100 backdrop-blur-sm">
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-300" aria-hidden="true"></span>
-                <span class="truncate">Mind Training · Corporate Mind Wellness</span>
+                <span class="truncate">Mind Trainer · Mentor · Author</span>
             </p>
-            <h1 class="font-display text-[1.75rem] leading-[1.2] text-balance text-white sm:text-4xl lg:text-5xl">
-                Mind Training for
-                <span class="bg-gradient-to-r from-gold-200 via-gold-300 to-gold-100 bg-clip-text text-transparent">Leadership Excellence</span>
+            <h1 class="font-display text-[1.5rem] leading-[1.15] text-balance text-white">
+                Build a Stronger Mindset.
+                <span class="mt-0.5 block bg-gradient-to-r from-gold-200 via-gold-300 to-gold-100 bg-clip-text text-transparent">Create a Better Future.</span>
             </h1>
-
-            {{-- Desktop/tablet: keep content grouped under the title --}}
-            <div class="mt-5 hidden sm:block">
-                <p class="max-w-xl text-base leading-relaxed text-stone-100 lg:text-lg">
-                    Practical corporate mind wellness programs that train focus, emotional balance, and decision clarity — so professionals and teams deliver sustainable high performance without burnout.
-                </p>
-                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                    <button type="button" class="js-open-booking-modal btn-gold w-full sm:w-auto">Book 1 to 1 Session</button>
-                    <a href="{{ route('services') }}" class="inline-flex w-full cursor-pointer items-center justify-center rounded-md border border-gold-200/60 bg-white/5 px-6 py-3 text-sm font-semibold text-gold-50 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-gold-100 hover:bg-gold-500/20 sm:w-auto">
-                        Explore Programs
-                    </a>
-                </div>
-                <ul class="mt-8 grid gap-2 text-sm text-stone-100 sm:grid-cols-3 sm:gap-3" aria-label="Program highlights">
-                    @foreach (['Evidence-informed methods', 'Corporate & 1-to-1 formats', 'Results-focused coaching'] as $highlight)
-                        <li class="flex items-center gap-2 rounded-lg border border-white/15 bg-ink/25 px-3 py-2 backdrop-blur-sm">
-                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-300" aria-hidden="true"></span>
-                            <span class="leading-snug">{{ $highlight }}</span>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
+            <p class="mt-2.5 max-w-sm text-[13px] leading-relaxed text-stone-100">
+                Practical guidance to build confidence, improve communication, and grow with clarity.
+            </p>
         </div>
 
-        {{-- Mobile: description + CTAs + chips sit at the bottom for breathing space --}}
-        <div class="max-w-xl animate-[fadeUp_0.9s_ease-out_both] sm:hidden">
-            <p class="text-sm leading-relaxed text-stone-100">
-                Practical corporate mind wellness programs that train focus, emotional balance, and decision clarity — so professionals and teams deliver sustainable high performance without burnout.
-            </p>
-            <div class="mt-5 flex flex-col gap-3">
-                <button type="button" class="js-open-booking-modal btn-gold w-full">Book 1 to 1 Session</button>
-                <a href="{{ route('services') }}" class="inline-flex w-full cursor-pointer items-center justify-center rounded-md border border-gold-200/60 bg-white/5 px-6 py-3 text-sm font-semibold text-gold-50 backdrop-blur-sm transition hover:border-gold-100 hover:bg-gold-500/20">
+        {{-- Mobile: open middle so her face stays visible --}}
+        <div class="min-h-[12rem] flex-1 sm:hidden" aria-hidden="true"></div>
+
+        {{-- Mobile: CTAs stay at bottom --}}
+        <div class="relative z-10 w-full animate-[fadeUp_0.9s_ease-out_both] sm:hidden">
+            <div class="flex flex-col gap-3">
+                <button type="button" class="js-open-booking-modal btn-gold w-full">Book a Session</button>
+                <a href="{{ route('services') }}" class="inline-flex w-full cursor-pointer items-center justify-center rounded-md border border-gold-200/60 bg-white/10 px-6 py-3 text-sm font-semibold text-gold-50 backdrop-blur-sm transition hover:border-gold-100 hover:bg-gold-500/20">
                     Explore Programs
                 </a>
             </div>
-            <ul class="mt-5 grid gap-2 text-sm text-stone-100" aria-label="Program highlights">
-                @foreach (['Evidence-informed methods', 'Corporate & 1-to-1 formats', 'Results-focused coaching'] as $highlight)
-                    <li class="flex items-center gap-2 rounded-lg border border-white/15 bg-ink/25 px-3 py-2 backdrop-blur-sm">
+        </div>
+
+        {{-- Tablet/desktop: single grouped block --}}
+        <div class="hidden w-full max-w-xl animate-[fadeUp_0.8s_ease-out_both] sm:block sm:max-w-2xl lg:max-w-3xl">
+            <p class="mb-3 inline-flex max-w-full items-center gap-2 rounded-full border border-gold-300/40 bg-gold-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-gold-100 backdrop-blur-sm">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-300" aria-hidden="true"></span>
+                <span class="truncate">Anand Vinod Dhumal · Mind Trainer | Mentor | Author</span>
+            </p>
+
+            <h1 class="font-display text-4xl leading-[1.18] text-balance text-white lg:text-5xl">
+                Build a Stronger Mindset.
+                <span class="bg-gradient-to-r from-gold-200 via-gold-300 to-gold-100 bg-clip-text text-transparent">Create a Better Future.</span>
+            </h1>
+
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-stone-100 lg:text-lg">
+                Practical guidance to help you build confidence, improve communication, and grow personally and professionally — while keeping health, family, and values in their rightful place.
+            </p>
+
+            <div class="mt-8 flex flex-row flex-wrap items-center gap-3">
+                <button type="button" class="js-open-booking-modal btn-gold">Book a Session</button>
+                <a href="{{ route('services') }}" class="inline-flex cursor-pointer items-center justify-center rounded-md border border-gold-200/60 bg-white/5 px-6 py-3 text-sm font-semibold text-gold-50 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-gold-100 hover:bg-gold-500/20">
+                    Explore Programs
+                </a>
+            </div>
+
+            <ul class="mt-8 grid grid-cols-3 gap-3 text-sm text-stone-100" aria-label="Who we help">
+                @foreach (['Students & young people', 'Working professionals', 'Business owners & teams'] as $highlight)
+                    <li class="flex items-center gap-2 rounded-lg border border-white/15 bg-ink/30 px-3 py-2 backdrop-blur-sm">
                         <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-300" aria-hidden="true"></span>
                         <span class="leading-snug">{{ $highlight }}</span>
                     </li>
@@ -81,10 +91,10 @@
     <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(176,141,34,0.1),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(196,160,53,0.12),transparent_40%)]" aria-hidden="true"></div>
     <div class="container-site relative grid grid-cols-2 gap-3 py-8 sm:gap-4 lg:grid-cols-4 lg:py-9">
         @foreach ([
-            ['500+', 'Professionals trained'],
-            ['50+', 'Corporate workshops'],
-            ['10+', 'Years facilitating'],
-            ['4.9★', 'Client satisfaction'],
+            ['100+', 'People helped to learn'],
+            ['6', 'Practical growth programs'],
+            ['2009+', 'Years in health & wellness'],
+            ['1', 'Village-rooted foundation'],
         ] as [$num, $label])
             <div class="rounded-2xl border border-gold-100 bg-gradient-to-br from-white via-gold-50/80 to-gold-100/50 p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-md lg:text-left">
                 <p class="font-display text-3xl text-gradient-gold sm:text-4xl">{{ $num }}</p>
@@ -101,9 +111,9 @@
     </div>
     <div class="container-site relative text-center">
         <p class="font-display text-2xl leading-snug text-gold-50 sm:text-3xl">
-            “Excellence is a practice — and the <span class="bg-gradient-to-r from-gold-100 to-gold-300 bg-clip-text text-transparent">mind</span> is where it begins.”
+            “Make progress with purpose — growth begins when you understand where you are and where you want to go.”
         </p>
-        <p class="mt-2 text-sm uppercase tracking-[0.22em] text-gold-200">Mind Training Philosophy</p>
+        <p class="mt-2 text-sm uppercase tracking-[0.22em] text-gold-200">Anand Vinod Dhumal</p>
     </div>
 </section>
 
@@ -111,16 +121,15 @@
 <section class="section-pad relative overflow-hidden" aria-labelledby="audience-heading">
     <div class="container-site relative">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="eyebrow">Who we serve</p>
-            <h2 id="audience-heading" class="section-title">Built for <span class="text-gradient-gold">ambitious professionals</span> &amp; teams</h2>
-            <p class="section-subtitle mx-auto">Whether you lead a team, run a company, or want sharper personal performance — Mind Training meets you where work gets real.</p>
+            <p class="eyebrow">Who can benefit</p>
+            <h2 id="audience-heading" class="section-title">Learning that fits <span class="text-gradient-gold">real life</span></h2>
+            <p class="section-subtitle mx-auto">Whether you are studying, working, or building a business — Anand helps you connect goals with clear next steps.</p>
         </div>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ([
-                ['Founders', 'Stay clear when every decision feels high-stakes.', asset('images/static/meeting.jpg')],
-                ['Managers', 'Lead meetings with calm presence and sharper focus.', asset('images/static/collaboration.jpg')],
-                ['Teams', 'Build shared language for stress, trust, and delivery.', asset('images/static/teamwork.jpg')],
-                ['Individuals', 'Train attention, resilience, and daily high-performance habits.', asset('images/static/calm.jpg')],
+                ['Students and Young People', 'Build self-belief, better learning habits, and communication skills for education and future work.', asset('images/static/writing.jpg')],
+                ['Working Professionals', 'Present ideas clearly, strengthen skills, and prepare for greater responsibility.', asset('images/static/collaboration.jpg')],
+                ['Business Owners and Teams', 'Understand customers, improve teamwork, and create clear processes that support growth.', asset('images/static/meeting.jpg')],
             ] as [$title, $text, $img])
                 <article class="group overflow-hidden rounded-2xl border border-gold-100 bg-white shadow-sm transition hover:-translate-y-1 hover:border-gold-300 hover:shadow-lg hover:shadow-gold-200/40">
                     <div class="aspect-[5/3] overflow-hidden">
@@ -167,10 +176,10 @@
     <div class="pointer-events-none absolute -left-16 bottom-10 h-52 w-52 rounded-full bg-gold-300/25 blur-3xl" aria-hidden="true"></div>
     <div class="container-site relative">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="eyebrow">Choose your path</p>
-            <h2 id="programs-heading" class="section-title">Programs for <span class="text-gradient-gold">personal &amp; organizational</span> growth</h2>
+            <p class="eyebrow">Programs</p>
+            <h2 id="programs-heading" class="section-title">Practical skills for <span class="text-gradient-gold">personal &amp; professional</span> growth</h2>
             <p class="section-subtitle mx-auto">
-                From one-to-one leadership coaching to full-team corporate journeys — pick the format that fits your goals.
+                Guided learning and practical exercises to help you find your next step — and move towards it with clarity.
             </p>
         </div>
 
@@ -226,21 +235,21 @@
                 </div>
             </div>
             <div class="absolute -bottom-3 -right-3 hidden rounded-2xl border border-gold-200 bg-white px-3 py-2 shadow-md sm:block">
-                <p class="text-[10px] font-semibold uppercase tracking-wider text-gold-600">Since</p>
-                <p class="font-display text-lg text-ink">2014+</p>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-gold-600">Based in</p>
+                <p class="font-display text-lg text-ink">Pune</p>
             </div>
         </div>
         <div>
-            <p class="eyebrow">About Mind Training</p>
-            <h2 id="about-heading" class="section-title">Train the mind that <span class="text-gradient-gold">leads everything else</span></h2>
+            <p class="eyebrow">About Anand</p>
+            <h2 id="about-heading" class="section-title">Experience that connects <span class="text-gradient-gold">learning with everyday life</span></h2>
             <p class="mt-4 leading-relaxed text-ink-soft">
-                For years we have helped professionals, founders, and leadership teams master focus, reframe stress, and build habits that support clarity under pressure. Our corporate mind wellness approach is practical, structured, and built for real workplaces.
+                Anand Vinod Dhumal is a certified mentor, mind trainer, author, and life, health and wellness coach. His approach draws on hospital administration, sales, marketing, and community learning — always with a warm, practical focus on what people can use in daily life.
             </p>
             <div class="mt-6 grid gap-3 sm:grid-cols-3">
                 @foreach ([
-                    ['Clarity', 'Transparent priorities and decisions.'],
-                    ['Support', 'Facilitators with you through the journey.'],
-                    ['Results', 'Tools that change the workday.'],
+                    ['Clarity', 'Know where you are and what to improve next.'],
+                    ['Support', 'Guided learning that walks with you.'],
+                    ['Action', 'Skills you can use at home, work, and in business.'],
                 ] as [$title, $text])
                     <div class="rounded-xl border border-gold-100 bg-gradient-to-b from-gold-50 to-white p-4">
                         <h3 class="font-display text-lg text-gold-800">{{ $title }}</h3>
@@ -249,7 +258,7 @@
                 @endforeach
             </div>
             <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href="{{ route('about') }}" class="btn-gold w-full sm:w-auto">About Us</a>
+                <a href="{{ route('about') }}" class="btn-gold w-full sm:w-auto">About Anand</a>
                 <a href="{{ route('mission-vision') }}" class="btn-outline w-full sm:w-auto">Mission &amp; Vision</a>
             </div>
         </div>
@@ -278,24 +287,24 @@
     <div class="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-gold-200/40 blur-3xl" aria-hidden="true"></div>
     <div class="container-site relative grid gap-8 lg:grid-cols-2 lg:gap-12">
         <div>
-            <p class="eyebrow">Why Mind Training</p>
-            <h2 id="why-heading" class="section-title">Real workplace <span class="text-gradient-gold">transformation</span></h2>
+            <p class="eyebrow">Make progress with purpose</p>
+            <h2 id="why-heading" class="section-title">Growth that feels <span class="text-gradient-gold">personal &amp; practical</span></h2>
             <p class="mt-4 leading-relaxed text-ink-soft">
-                Excellence is a practice. Our leadership wellness programs combine mindfulness, cognitive tools, and high-performance habits so change is not temporary motivation — it becomes how you work and lead every day.
+                You may want to express ideas confidently, prepare for greater responsibility, or build a more capable team. Through guided learning and practical exercises, Anand helps you identify your next step and move towards it with clarity.
             </p>
             <div class="mt-5 rounded-2xl border border-gold-200 bg-white/90 p-4 shadow-sm">
-                <p class="text-sm leading-relaxed text-ink-soft">Ideal for founders, managers, and teams who want sharper focus, calmer communication, and sustainable performance without burnout.</p>
+                <p class="text-sm leading-relaxed text-ink-soft">Warm, skill-based learning for students, professionals, and business owners — rooted in real life experience from Pune and beyond.</p>
             </div>
-            <a href="{{ route('contact') }}" class="btn-dark mt-6 w-full sm:w-auto">Talk to Our Team</a>
+            <a href="{{ route('contact') }}" class="btn-dark mt-6 w-full sm:w-auto">Enquire About a Program</a>
         </div>
         <div class="grid gap-3 sm:grid-cols-2">
             @foreach ([
-                ['Better Focus', 'Protect attention and execute with depth.'],
-                ['Higher Productivity', 'Prioritize clearly without burnout.'],
-                ['Stronger Teams', 'Communicate with presence and trust.'],
-                ['Emotional Balance', 'Stay steady under workplace pressure.'],
-                ['Leadership Growth', 'Lead with calm authority.'],
-                ['Sustainable Habits', 'Practices that fit real work life.'],
+                ['Self-Belief', 'Question limiting beliefs and recognise your strengths.'],
+                ['Communication', 'Speak clearly in meetings and everyday conversations.'],
+                ['Youth Growth', 'Learning habits and choices that support the future.'],
+                ['Sales Skills', 'Understand needs and build trust through clear service.'],
+                ['Leadership', 'Clear goals, ownership, and useful feedback.'],
+                ['Life Balance', 'Routines that protect health and relationships.'],
             ] as [$title, $text])
                 <div class="rounded-xl border border-gold-200/80 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-gold-400 hover:shadow-md">
                     <div class="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-gold-50 text-gold-600">
@@ -313,7 +322,7 @@
 <section class="section-pad relative overflow-hidden bg-white/75" aria-labelledby="testimonials-heading">
     <div class="container-site relative">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="eyebrow">Testimonials</p>
+            <p class="eyebrow">Participant experiences</p>
             <h2 id="testimonials-heading" class="section-title">What professionals <span class="text-gradient-gold">say</span></h2>
             <p class="section-subtitle mx-auto">Real feedback from participants who strengthened focus, leadership presence, and emotional wellness at work.</p>
         </div>
@@ -353,10 +362,10 @@
     <div class="container-site">
         <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-                <p class="eyebrow">Insights</p>
-                <h2 id="insights-heading" class="section-title">Leadership &amp; <span class="text-gradient-gold">mindfulness</span> articles</h2>
+                <p class="eyebrow">Blog</p>
+                <h2 id="insights-heading" class="section-title">Practical ideas for <span class="text-gradient-gold">everyday growth</span></h2>
                 <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft sm:text-base">
-                    Practical guidance on focus training, emotional wellness, and high-performance habits.
+                    Simple insights on confidence, communication, leadership, learning, and balanced working life.
                 </p>
             </div>
             <a href="{{ route('blogs') }}" class="text-sm font-semibold text-gold-700 transition hover:text-gold-800">View all articles →</a>
@@ -373,7 +382,7 @@
                         <p class="text-xs font-semibold uppercase tracking-wider text-gold-600">
                             {{ $blog->category ?? 'Mindfulness' }}
                             @if ($blog->published_at)
-                                · {{ $blog->published_at->format('d M Y') }}
+                                · {{ \App\Support\AppDateTime::date($blog->published_at) }}
                             @endif
                         </p>
                         <h3 class="mt-2 font-display text-xl text-ink">{{ $blog->title }}</h3>
@@ -394,8 +403,8 @@
         <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
             <div>
                 <p class="eyebrow">Gallery</p>
-                <h2 id="gallery-heading" class="section-title">Moments from our <span class="text-gradient-gold">programs</span></h2>
-                <p class="mt-2 max-w-xl text-sm text-ink-soft sm:text-base">Workshops, mindfulness sessions, and leadership experiences across industries.</p>
+                <h2 id="gallery-heading" class="section-title">Learning in <span class="text-gradient-gold">action</span></h2>
+                <p class="mt-2 max-w-xl text-sm text-ink-soft sm:text-base">Moments from training programmes, community activities, and Anand’s professional journey.</p>
             </div>
             <a href="{{ route('gallery') }}" class="text-sm font-semibold text-gold-700 transition hover:text-gold-800">View gallery →</a>
         </div>
@@ -419,8 +428,8 @@
     <div class="pointer-events-none absolute inset-0 opacity-35" style="background-image: radial-gradient(circle at 30% 50%, rgba(212,183,106,0.4), transparent 40%), radial-gradient(circle at 80% 20%, rgba(196,160,53,0.25), transparent 35%);" aria-hidden="true"></div>
     <div class="container-site relative flex flex-col items-start justify-between gap-5 py-12 sm:flex-row sm:items-center sm:py-14">
         <div class="max-w-xl">
-            <h2 class="font-display text-3xl text-white sm:text-4xl">Ready to train your mind for <span class="bg-gradient-to-r from-gold-200 to-gold-400 bg-clip-text text-transparent">leadership excellence</span>?</h2>
-            <p class="mt-3 text-stone-300">Book a discovery session and find the right corporate mind wellness program for you or your organization.</p>
+            <h2 class="font-display text-3xl text-white sm:text-4xl">Take a clear step towards <span class="bg-gradient-to-r from-gold-200 to-gold-400 bg-clip-text text-transparent">your goals</span></h2>
+            <p class="mt-3 text-stone-300">Build useful skills, strengthen your confidence, and bring greater purpose to how you work and live.</p>
         </div>
         <button type="button" class="js-open-booking-modal btn-gold w-full shrink-0 sm:w-auto">Book a Session</button>
     </div>

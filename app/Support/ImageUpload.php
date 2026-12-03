@@ -39,9 +39,8 @@ class ImageUpload
         $disk = self::disk();
 
         try {
-            $path = Storage::disk($disk)->putFile($directory, $file, [
-                'visibility' => 'public',
-            ]);
+            // Do not send object ACL/visibility — many S3 buckets use "Bucket owner enforced".
+            $path = Storage::disk($disk)->putFile($directory, $file);
         } catch (Throwable $exception) {
             Log::error('Image upload failed.', [
                 'disk' => $disk,
@@ -248,6 +247,10 @@ class ImageUpload
 
         if (Str::contains($message, ['accessdenied', '403', 'forbidden', 'not authorized'])) {
             return 'Photo could not be uploaded because storage permission was denied. Please ask your developer to check upload permissions.';
+        }
+
+        if (Str::contains($message, ['accesscontrollistnotsupported', 'bucket does not allow acls'])) {
+            return 'Photo could not be uploaded because the storage bucket blocks object ACLs. Please ask your developer to update the upload settings.';
         }
 
         return 'We could not upload this photo right now. Please try a smaller JPG/PNG image and submit again.';

@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
 @section('title', 'Testimonials')
-@section('meta_description', 'Hear from professionals and leaders who transformed their focus, resilience, and performance with Mind Training.')
+@section('meta_description', 'Participant experiences from Anand Vinod Dhumal’s training programmes and learning activities.')
 
 @section('content')
 @include('partials.page-hero', [
     'eyebrow' => 'Stories',
-    'title' => 'Testimonials',
-    'subtitle' => 'Direct feedback from professionals who chose clarity over chaos and presence over pressure.',
+    'title' => 'Participant Experiences',
+    'subtitle' => 'Feedback from people who have taken part in Anand’s training programmes and learning activities.',
     'image' => asset('images/static/testimonials-banner.jpg'),
-    'imageAlt' => 'Client smiles and shared Mind Training success stories',
+    'imageAlt' => 'Participant experiences',
     'objectPosition' => 'object-[70%_center]',
 ])
 

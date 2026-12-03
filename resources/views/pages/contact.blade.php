@@ -6,10 +6,10 @@
 @section('content')
 @include('partials.page-hero', [
     'eyebrow' => 'Connect',
-    'title' => 'Contact Us',
-    'subtitle' => 'Tell us your goals — we will recommend the right program for you or your organization.',
+    'title' => 'Discuss Your Learning Needs',
+    'subtitle' => 'Whether you want personal guidance, a student programme, or team training — share your goals and we will discuss a suitable way forward.',
     'image' => asset('images/static/contact-banner.jpg'),
-    'imageAlt' => 'Nature-inspired contact workspace for Mind Training',
+    'imageAlt' => 'Contact Anand Vinod Dhumal',
     'objectPosition' => 'object-[68%_center]',
 ])
 
@@ -100,33 +100,39 @@
                 <form action="{{ route('contact.store') }}" method="POST" class="mt-5 grid gap-3.5 sm:grid-cols-2">
                     @csrf
                     <div>
-                        <label class="label-field" for="name">Name</label>
+                        <label class="label-field" for="name">Full Name</label>
                         <input id="name" name="name" type="text" value="{{ old('name') }}" class="input-field border-gold-200 focus:border-gold-500 focus:ring-gold-100" required>
                     </div>
                     <div>
-                        <label class="label-field" for="email">Email</label>
-                        <input id="email" name="email" type="email" value="{{ old('email') }}" class="input-field border-gold-200 focus:border-gold-500 focus:ring-gold-100" required>
-                    </div>
-                    <div>
-                        <label class="label-field" for="mobile">Mobile</label>
+                        <label class="label-field" for="mobile">Phone Number</label>
                         <input id="mobile" name="mobile" type="text" value="{{ old('mobile') }}" class="input-field border-gold-200 focus:border-gold-500 focus:ring-gold-100">
                     </div>
                     <div>
-                        <label class="label-field" for="program">Select Program</label>
+                        <label class="label-field" for="email">Email Address</label>
+                        <input id="email" name="email" type="email" value="{{ old('email') }}" class="input-field border-gold-200 focus:border-gold-500 focus:ring-gold-100" required>
+                    </div>
+                    <div>
+                        <label class="label-field" for="organization">School, College or Organisation</label>
+                        <input id="organization" name="organization" type="text" value="{{ old('organization') }}" class="input-field border-gold-200 focus:border-gold-500 focus:ring-gold-100">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="label-field" for="program">Program of Interest</label>
                         <select id="program" name="program" class="input-field select-field border-gold-200 focus:border-gold-500 focus:ring-gold-100">
                             <option value="">Choose a program</option>
                             @foreach ($services as $service)
                                 <option value="{{ $service->title }}" @selected(old('program') === $service->title)>{{ $service->title }}</option>
                             @endforeach
+                            <option value="Book Enquiry" @selected(old('program') === 'Book Enquiry')>Book Enquiry</option>
+                            <option value="Anandvan Foundation" @selected(old('program') === 'Anandvan Foundation')>Anandvan Foundation</option>
                             <option value="General Inquiry" @selected(old('program') === 'General Inquiry')>General Inquiry</option>
                         </select>
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="label-field" for="message">Message</label>
+                        <label class="label-field" for="message">Your Message</label>
                         <textarea id="message" name="message" rows="4" class="input-field border-gold-200 focus:border-gold-500 focus:ring-gold-100" required>{{ old('message') }}</textarea>
                     </div>
                     <div class="sm:col-span-2 pt-1">
-                        <button type="submit" class="btn-gold w-full sm:w-auto">Send Message</button>
+                        <button type="submit" class="btn-gold w-full sm:w-auto">Send an Enquiry</button>
                     </div>
                 </form>
             </div>

@@ -48,7 +48,7 @@
                     <tr class="border-b border-slate-100">
                         <td class="px-2 py-3 font-medium">{{ $admin->name }}</td>
                         <td class="px-2 py-3">{{ $admin->email }}</td>
-                        <td class="px-2 py-3">{{ $admin->created_at?->format('d M Y') }}</td>
+                        <td class="px-2 py-3">{{ \App\Support\AppDateTime::date($admin->created_at) }}</td>
                     </tr>
                 @empty
                     <tr>

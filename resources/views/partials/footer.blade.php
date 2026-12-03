@@ -6,33 +6,36 @@
                     @include('partials.lotus-icon', ['class' => 'h-4 w-4'])
                 </span>
                 <div>
-                    <p class="font-semibold text-white">Mind Training</p>
-                    <p class="text-[10px] uppercase tracking-[0.16em] text-gold-400">Corporate Mind Wellness</p>
+                    <p class="font-semibold text-white">Anand Vinod Dhumal</p>
+                    <p class="text-[10px] uppercase tracking-[0.16em] text-gold-400">Mind Trainer · Mentor · Coach</p>
                 </div>
             </div>
             <p class="mt-4 max-w-xs text-sm leading-relaxed text-stone-400">
-                Practical mind training for leaders and teams — clarity, focus, and sustainable excellence.
+                Practical learning for a stronger mindset, better skills, and meaningful growth.
+            </p>
+            <p class="mt-4 text-xs leading-relaxed text-stone-500">
+                Mind Training · Mentoring · Communication · Sales &amp; Marketing · Leadership · Youth Development
             </p>
         </div>
 
         <div>
             <p class="text-sm font-semibold text-white">Useful links</p>
             <ul class="mt-4 space-y-2 text-sm">
-                <li><a href="{{ route('about') }}" class="hover:text-gold-300">About Us</a></li>
+                <li><a href="{{ route('about') }}" class="hover:text-gold-300">About Anand</a></li>
                 <li><a href="{{ route('services') }}" class="hover:text-gold-300">Programs</a></li>
-                <li><a href="{{ route('mission-vision') }}" class="hover:text-gold-300">Mission & Vision</a></li>
+                <li><a href="{{ route('mission-vision') }}" class="hover:text-gold-300">Mission &amp; Vision</a></li>
                 <li><a href="{{ route('books') }}" class="hover:text-gold-300">Books</a></li>
                 <li><a href="{{ route('blogs') }}" class="hover:text-gold-300">Blog</a></li>
             </ul>
         </div>
 
         <div>
-            <p class="text-sm font-semibold text-white">Programs</p>
+            <p class="text-sm font-semibold text-white">Explore</p>
             <ul class="mt-4 space-y-2 text-sm">
-                <li><a href="{{ route('services') }}" class="hover:text-gold-300">1-to-1 Mind Training</a></li>
-                <li><a href="{{ route('services') }}" class="hover:text-gold-300">Corporate Programs</a></li>
+                <li><a href="{{ route('services') }}" class="hover:text-gold-300">Enquire About a Program</a></li>
                 <li><a href="{{ route('gallery') }}" class="hover:text-gold-300">Gallery</a></li>
                 <li><a href="{{ route('testimonials') }}" class="hover:text-gold-300">Testimonials</a></li>
+                <li><a href="{{ route('mission-vision') }}" class="hover:text-gold-300">Anandvan Foundation</a></li>
                 <li><a href="{{ route('contact') }}" class="hover:text-gold-300">Contact</a></li>
             </ul>
         </div>
@@ -40,8 +43,7 @@
         <div>
             <p class="text-sm font-semibold text-white">Contact</p>
             <ul class="mt-4 space-y-2 text-sm">
-                <li>Pune, Maharashtra, India</li>
-                <li><a href="tel:+919876543210" class="hover:text-gold-300">+91 98765 43210</a></li>
+                <li>Wafgaon / Peth, Pune, Maharashtra, India</li>
                 <li><a href="mailto:hello@mindtraining.in" class="hover:text-gold-300">hello@mindtraining.in</a></li>
             </ul>
             <button type="button" class="js-open-booking-modal btn-gold mt-5 py-2.5">Book a Session</button>
@@ -50,8 +52,8 @@
 
     <div class="border-t border-white/10">
         <div class="container-site flex flex-col gap-2 py-5 text-xs text-stone-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {{ date('Y') }} Mind Training. All rights reserved.</p>
-            <p>Crafted for leadership excellence.</p>
+            <p>&copy; {{ date('Y') }} Anand Vinod Dhumal. All rights reserved.</p>
+            <p>Practical learning for everyday growth.</p>
         </div>
     </div>
 </footer>

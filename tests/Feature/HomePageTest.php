@@ -16,21 +16,25 @@ class HomePageTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Mind Training for Leadership Excellence')
-            ->assertSee('1-to-1 Mind Training');
+            ->assertSee('Build a Stronger Mindset')
+            ->assertSee('Mindset and Self-Belief');
     }
 
     public function test_core_pages_are_reachable(): void
     {
         $this->seed(ContentSeeder::class);
 
-        $this->get(route('about'))->assertOk()->assertSee('About Mind Training');
+        $this->get(route('about'))->assertOk()->assertSee('Anand Vinod Dhumal');
         $this->get(route('services'))->assertOk();
         $this->get(route('blogs'))->assertOk();
         $this->get(route('testimonials'))->assertOk();
         $this->get(route('gallery'))->assertOk();
-        $this->get(route('books'))->assertOk();
-        $this->get(route('mission-vision'))->assertOk();
+        $this->get(route('books'))->assertOk()->assertSee('Let Your Mindset Upgrade Your Future');
+        $this->get(route('mission-vision'))
+            ->assertOk()
+            ->assertSee('Anandvan Foundation')
+            ->assertSee('Mission & Vision')
+            ->assertSee('10,000 Indians');
         $this->get(route('contact'))->assertOk();
     }
 }

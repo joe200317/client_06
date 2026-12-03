@@ -35,7 +35,7 @@
                         <td class="px-2 py-3">{{ $booking->email }}</td>
                         <td class="px-2 py-3">{{ $booking->category->value }}</td>
                         <td class="px-2 py-3">{{ $booking->program ?? $booking->service?->title ?? '—' }}</td>
-                        <td class="px-2 py-3">{{ $booking->created_at->format('d M Y, h:i A') }}</td>
+                        <td class="px-2 py-3">{{ \App\Support\AppDateTime::dateTime($booking->created_at) }}</td>
                         <td class="px-2 py-3">
                             <div class="flex flex-wrap gap-2">
                                 <a href="{{ route('admin.bookings.show', $booking) }}" class="admin-btn-outline">View</a>

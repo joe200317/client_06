@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
 @section('title', 'Gallery')
-@section('meta_description', 'Moments from Mind Training workshops, sessions, and corporate programs.')
+@section('meta_description', 'Learning in action — training programmes, community activities, and Anand Vinod Dhumal’s professional journey.')
 
 @section('content')
 @include('partials.page-hero', [
     'eyebrow' => 'Moments',
-    'title' => 'Gallery',
-    'subtitle' => 'A glimpse into workshops, mindfulness sessions, and leadership experiences.',
+    'title' => 'Learning in Action',
+    'subtitle' => 'Explore moments from training programmes, community activities, and Anand’s professional journey.',
     'image' => asset('images/static/gallery-banner.jpg'),
-    'imageAlt' => 'Mindfulness collage of Mind Training workshop moments',
+    'imageAlt' => 'Gallery of learning moments',
     'objectPosition' => 'object-[68%_center]',
 ])
 

@@ -2,7 +2,7 @@
 
 @section('title', 'Booking Details')
 @section('heading', 'Booked Session')
-@section('subheading', 'Submitted on '.$booking->created_at->format('d M Y, h:i A'))
+@section('subheading', 'Submitted on '.\App\Support\AppDateTime::dateTime($booking->created_at))
 
 @section('content')
 <div class="admin-card max-w-3xl space-y-5">
