@@ -36,9 +36,9 @@
         <env name="UPLOAD_DISK" value="s3"/>
         <env name="AWS_ACCESS_KEY_ID" value="testing"/>
         <env name="AWS_SECRET_ACCESS_KEY" value="testing"/>
+        <env name="AWS_REGION" value="us-east-1"/>
         <env name="AWS_DEFAULT_REGION" value="us-east-1"/>
         <env name="AWS_BUCKET" value="testing"/>
-        <env name="AWS_URL" value="https://testing.s3.amazonaws.com"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
