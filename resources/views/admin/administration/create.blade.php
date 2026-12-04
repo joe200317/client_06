@@ -34,25 +34,46 @@
 
     <div class="admin-card overflow-x-auto">
         <h2 class="font-display text-2xl text-ink">Existing Admins</h2>
-        <p class="mt-1 text-sm text-slate-500">Accounts that can access this panel</p>
+        <p class="mt-1 text-sm text-slate-500">At least one admin must remain. You cannot delete your own signed-in account.</p>
         <table class="mt-5 min-w-full text-left text-sm">
             <thead class="border-b border-slate-200 text-slate-500">
                 <tr>
                     <th class="px-2 py-3">Name</th>
                     <th class="px-2 py-3">Email</th>
                     <th class="px-2 py-3">Created</th>
+                    <th class="px-2 py-3">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($admins as $admin)
+                    @php
+                        $isCurrentAdmin = $admin->is(auth()->user());
+                        $canDeleteAdmin = ! $isCurrentAdmin && $adminCount > 1;
+                    @endphp
                     <tr class="border-b border-slate-100">
-                        <td class="px-2 py-3 font-medium">{{ $admin->name }}</td>
+                        <td class="px-2 py-3 font-medium">
+                            {{ $admin->name }}
+                            @if ($isCurrentAdmin)
+                                <span class="ml-1 text-xs font-normal text-slate-500">(you)</span>
+                            @endif
+                        </td>
                         <td class="px-2 py-3">{{ $admin->email }}</td>
                         <td class="px-2 py-3">{{ \App\Support\AppDateTime::date($admin->created_at) }}</td>
+                        <td class="px-2 py-3">
+                            @if ($canDeleteAdmin)
+                                <form method="POST" action="{{ route('admin.admins.destroy', $admin) }}" data-confirm="Delete this admin account?" data-loading-text="Deleting admin…">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="admin-btn-outline text-red-600">Delete</button>
+                                </form>
+                            @else
+                                <span class="text-xs text-slate-400">—</span>
+                            @endif
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="3" class="px-2 py-6 text-slate-500">No admin accounts found.</td>
+                        <td colspan="4" class="px-2 py-6 text-slate-500">No admin accounts found.</td>
                     </tr>
                 @endforelse
             </tbody>

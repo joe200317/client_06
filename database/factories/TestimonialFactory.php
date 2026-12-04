@@ -18,7 +18,14 @@ class TestimonialFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->name(),
+            'role' => fake()->jobTitle(),
+            'company' => fake()->company(),
+            'quote' => fake()->paragraph(),
+            'image' => null,
+            'rating' => 5,
+            'sort_order' => fake()->numberBetween(0, 20),
+            'is_active' => true,
         ];
     }
 }

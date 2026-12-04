@@ -14,6 +14,7 @@ class AdminUserController extends Controller
     {
         return view('admin.administration.create', [
             'admins' => User::query()->latest()->get(['id', 'name', 'email', 'created_at']),
+            'adminCount' => User::query()->count(),
         ]);
     }
 
@@ -24,5 +25,26 @@ class AdminUserController extends Controller
         return redirect()
             ->route('admin.admins.create')
             ->with('success', 'New admin account created successfully.');
+    }
+
+    public function destroy(User $admin): RedirectResponse
+    {
+        if ($admin->is(auth()->user())) {
+            return redirect()
+                ->route('admin.admins.create')
+                ->with('error', 'You cannot delete the account you are currently signed in with.');
+        }
+
+        if (User::query()->count() <= 1) {
+            return redirect()
+                ->route('admin.admins.create')
+                ->with('error', 'At least one admin account must remain.');
+        }
+
+        $admin->delete();
+
+        return redirect()
+            ->route('admin.admins.create')
+            ->with('success', 'Admin account deleted successfully.');
     }
 }

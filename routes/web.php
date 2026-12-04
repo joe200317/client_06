@@ -59,6 +59,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/admins/create', [AdminUserController::class, 'create'])->name('admins.create');
         Route::post('/admins', [AdminUserController::class, 'store'])->name('admins.store');
+        Route::delete('/admins/{admin}', [AdminUserController::class, 'destroy'])->name('admins.destroy');
         Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
         Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
     });

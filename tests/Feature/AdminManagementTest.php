@@ -53,4 +53,51 @@ class AdminManagementTest extends TestCase
             'password' => 'new-password-123',
         ])->assertRedirect(route('admin.dashboard'));
     }
+
+    public function test_admin_can_delete_another_admin(): void
+    {
+        $this->seed(ContentSeeder::class);
+        $admin = User::where('email', 'admin@mindtraining.in')->firstOrFail();
+        $other = User::factory()->create([
+            'name' => 'Other Admin',
+            'email' => 'other@mindtraining.in',
+        ]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.admins.destroy', $other))
+            ->assertRedirect(route('admin.admins.create'))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseMissing('users', ['id' => $other->id]);
+    }
+
+    public function test_admin_cannot_delete_own_account(): void
+    {
+        $this->seed(ContentSeeder::class);
+        $admin = User::where('email', 'admin@mindtraining.in')->firstOrFail();
+        User::factory()->create([
+            'email' => 'other@mindtraining.in',
+        ]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.admins.destroy', $admin))
+            ->assertRedirect(route('admin.admins.create'))
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseHas('users', ['id' => $admin->id]);
+    }
+
+    public function test_last_admin_cannot_be_deleted(): void
+    {
+        $admin = User::factory()->create([
+            'email' => 'solo@mindtraining.in',
+        ]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.admins.destroy', $admin))
+            ->assertRedirect(route('admin.admins.create'))
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseHas('users', ['id' => $admin->id]);
+    }
 }
