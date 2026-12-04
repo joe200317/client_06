@@ -44,7 +44,7 @@
             <p class="text-sm font-semibold text-white">Contact</p>
             <ul class="mt-4 space-y-2 text-sm">
                 <li>Wafgaon / Peth, Pune, Maharashtra, India</li>
-                <li><a href="mailto:hello@mindtraining.in" class="hover:text-gold-300">hello@mindtraining.in</a></li>
+                <li><a href="mailto:anand140580@gmail.com" class="hover:text-gold-300">anand140580@gmail.com</a></li>
             </ul>
             <button type="button" class="js-open-booking-modal btn-gold mt-5 py-2.5">Book a Session</button>
         </div>

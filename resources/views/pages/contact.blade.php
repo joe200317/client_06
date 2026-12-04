@@ -52,7 +52,7 @@
                     </p>
                     <p class="rounded-xl border border-gold-100 bg-white/80 px-3.5 py-3">
                         <span class="block text-xs font-semibold uppercase tracking-wider text-gold-600">Email</span>
-                        <a href="mailto:hello@mindtraining.in" class="mt-1 block text-ink hover:text-gold-700">anand140580@gmail.com</a>
+                        <a href="mailto:anand140580@gmail.com" class="mt-1 block text-ink hover:text-gold-700">anand140580@gmail.com</a>
                     </p>
                     <p class="rounded-xl border border-gold-100 bg-white/80 px-3.5 py-3">
                         <span class="block text-xs font-semibold uppercase tracking-wider text-gold-600">Hours</span>
